@@ -303,14 +303,14 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="min-w-0 max-w-full">
-              <div class="space-y-5 sm:space-y-6">
+              <div class="flex flex-col gap-5 sm:gap-6">
                 <span
-                  class="inline-flex w-fit items-center rounded-sm border border-border bg-secondaryBg px-2.5 py-1 text-xs font-medium text-accent"
+                  class="order-2 inline-flex w-fit items-center rounded-sm border border-border bg-secondaryBg px-2.5 py-1 text-xs font-medium text-accent sm:order-1"
                 >
                   {{ project.category || cardVariant.label }}
                 </span>
 
-                <div class="min-w-0 max-w-full space-y-3">
+                <div class="order-3 min-w-0 max-w-full space-y-3 sm:order-2">
                   <h3
                     class="font-display text-2xl font-semibold leading-tight text-textPrimary break-words sm:text-3xl"
                   >
@@ -324,7 +324,9 @@ onBeforeUnmount(() => {
                   </p>
                 </div>
 
-                <div class="mt-5 space-y-2 border-t border-border py-5">
+                <div
+                  class="order-1 space-y-2 border-b border-border pb-5 sm:order-3 sm:border-b-0 sm:border-t sm:pb-0 sm:pt-5"
+                >
                   <p v-if="activeImageTitle" class="text-sm font-semibold text-textPrimary">
                     {{ activeImageTitle }}
                   </p>
@@ -336,7 +338,10 @@ onBeforeUnmount(() => {
                   </p>
                 </div>
 
-                <div v-if="projectTools.length" class="space-y-3 border-t border-border py-5">
+                <div
+                  v-if="projectTools.length"
+                  class="order-4 space-y-3 border-t border-border py-5"
+                >
                   <p class="text-xs font-medium text-textMuted">Teknologi &amp; tools</p>
 
                   <div class="flex flex-wrap gap-2">
@@ -350,7 +355,7 @@ onBeforeUnmount(() => {
                   </div>
                 </div>
 
-                <div class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row">
+                <div class="order-5 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row">
                   <RouterLink
                     :to="{ name: 'project-detail', params: { slug: project.slug } }"
                     class="section-button-primary inline-flex w-full items-center justify-center rounded-sm px-4 py-2.5 text-sm font-medium sm:w-auto"
