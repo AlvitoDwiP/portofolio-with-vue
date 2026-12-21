@@ -1,16 +1,28 @@
-import digitalTalentAcademyLogo from '@/assets/images/certifications/digital-talent-academy-logo.png'
-import dsareaLogo from '@/assets/images/certifications/dsarea-logo.jpeg'
-import myskillLogo from '@/assets/images/certifications/myskill-logo.jpg'
-import revouLogo from '@/assets/images/certifications/revou-logo.png'
-import udemyLogo from '@/assets/images/certifications/udemy-logo.jpg'
+import digitalTalentAcademyLogo from '@/assets/images/certifications/digital-talent-academy-logo.webp'
+import dsareaLogo from '@/assets/images/certifications/dsarea-logo.webp'
+import hariseninLogo from '@/assets/images/certifications/harisenin-logo.webp'
+import myskillLogo from '@/assets/images/certifications/myskill-logo.webp'
+import revouLogo from '@/assets/images/certifications/revou-logo.webp'
+import udemyLogo from '@/assets/images/certifications/udemy-logo.webp'
 
 export const certifications = [
+  {
+    id: 'harisenin-bootcamp-hbsc-data-analyst-batch-4',
+    title: 'Bootcamp HBSC Data Analyst Batch 4',
+    provider: 'Harisenin.com',
+    description:
+      'Bootcamp analisis data end-to-end dengan proyek simulasi: eksplorasi data memakai Excel dan SQL, pengolahan data dengan Python, pembuatan dashboard di Looker Studio, serta penyusunan laporan.',
+    skills: ['Excel', 'SQL', 'Python', 'Looker Studio', 'Data Visualization'],
+    thumbnail: hariseninLogo,
+    thumbnailAlt: 'Logo Harisenin.com',
+    url: 'https://www.linkedin.com/in/alvito-dwinova-permana-90a7b82ab/overlay/Position/2890020286/treasury/?profileId=ACoAAEqw-hoBpjb7XA9CfY5bxB8UNItRwmFw6Rw',
+  },
   {
     id: 'revou-data-analytics-mini-course',
     title: 'Data Analytics Mini Course',
     provider: 'RevoU',
     description:
-      'Program singkat yang memperkuat dasar analisis data, studi kasus, dan cara membaca data dalam konteks keputusan bisnis.',
+      'Dasar analisis data, studi kasus bisnis, dan pembacaan metrik untuk mendukung keputusan.',
     skills: ['Data Analytics', 'Business Case Study', 'Career Preparation'],
     thumbnail: revouLogo,
     thumbnailAlt: 'Logo RevoU',
@@ -20,7 +32,7 @@ export const certifications = [
     title: 'Bootcamp Data Analytics & Visualization',
     provider: 'Dsarea',
     description:
-      'Bootcamp intensif yang membahas pengolahan data, visualisasi, analisis statistik, dan penyusunan insight yang lebih terarah.',
+      'Pengolahan data, visualisasi, statistik dasar, dan penyusunan dashboard dengan Excel, SQL, Python, dan Power BI.',
     skills: ['Excel', 'SQL', 'Python', 'Power BI'],
     thumbnail: dsareaLogo,
     thumbnailAlt: 'Logo Dsarea',
@@ -30,7 +42,7 @@ export const certifications = [
     title: 'Associate Data Scientist',
     provider: 'Digital Talent Academy',
     description:
-      'Program ini memperdalam fondasi data science dan cara menyusun alur analisis yang rapi untuk kebutuhan kerja.',
+      'Fondasi data science dan penyusunan alur analisis data dari pembersihan hingga pemodelan dasar.',
     skills: ['Data Science', 'Analytics Thinking'],
     thumbnail: digitalTalentAcademyLogo,
     thumbnailAlt: 'Logo Digital Talent Academy',
@@ -39,8 +51,7 @@ export const certifications = [
     id: 'natural-language-processing',
     title: 'Natural Language Processing',
     provider: 'Udemy',
-    description:
-      'Materi ini memperkenalkan pemrosesan teks, alur kerja NLP, dan cara membaca data bahasa secara lebih terstruktur.',
+    description: 'Pemrosesan teks, pipeline NLP, dan teknik dasar mengolah data bahasa.',
     skills: ['NLP', 'Text Processing'],
     thumbnail: udemyLogo,
     thumbnailAlt: 'Logo Udemy',
@@ -50,7 +61,7 @@ export const certifications = [
     title: 'Microsoft Excel Advanced',
     provider: 'Udemy',
     description:
-      'Fokus pada teknik Excel lanjutan untuk cleaning, reporting, dan analisis data yang lebih rapi.',
+      'Teknik Excel lanjutan untuk pembersihan data, pelaporan otomatis, dan analisis tabel.',
     skills: ['Excel', 'Reporting'],
     thumbnail: udemyLogo,
     thumbnailAlt: 'Logo Udemy',
@@ -60,7 +71,7 @@ export const certifications = [
     title: 'Fullstack DevOps',
     provider: 'Udemy',
     description:
-      'Materi ini memperluas pemahaman saya tentang alur pengembangan modern, deployment, dan kerja lintas pengembangan serta operasional.',
+      'Alur pengembangan web modern, deployment aplikasi, dan koordinasi antara pengembangan serta operasional.',
     skills: ['DevOps', 'Deployment'],
     thumbnail: udemyLogo,
     thumbnailAlt: 'Logo Udemy',
@@ -69,8 +80,7 @@ export const certifications = [
     id: 'data-science-mastery',
     title: 'Data Science Mastery',
     provider: 'Udemy',
-    description:
-      'Materi ini memperluas pendekatan saya dalam eksplorasi data, analisis, dan penyampaian insight yang lebih terarah.',
+    description: 'Eksplorasi data, metode analisis, dan cara menyampaikan temuan secara ringkas.',
     skills: ['Data Science', 'Insight Generation'],
     thumbnail: udemyLogo,
     thumbnailAlt: 'Logo Udemy',
@@ -80,7 +90,7 @@ export const certifications = [
     title: 'AI Engineer Explorer',
     provider: 'Udemy',
     description:
-      'Program ini mengenalkan dasar peran AI engineer, contoh penggunaan praktis, dan pola penerapannya pada produk digital.',
+      'Pengenalan peran AI engineer, contoh penggunaan praktis, dan pola integrasi AI pada produk digital.',
     skills: ['AI Fundamentals', 'Applied AI'],
     thumbnail: udemyLogo,
     thumbnailAlt: 'Logo Udemy',
@@ -90,7 +100,7 @@ export const certifications = [
     title: 'SQL Complete Guide',
     provider: 'Udemy',
     description:
-      'Fokus pada query, filtering, agregasi, dan pembacaan data relasional untuk kebutuhan eksplorasi maupun reporting.',
+      'Query relasional, filtering, agregasi, dan pembacaan data lintas tabel untuk kebutuhan pelaporan.',
     skills: ['SQL', 'Relational Data'],
     thumbnail: udemyLogo,
     thumbnailAlt: 'Logo Udemy',
@@ -100,7 +110,7 @@ export const certifications = [
     title: 'Python Data Analysis',
     provider: 'MySkill',
     description:
-      'Materi ini membahas penggunaan Python untuk cleaning, eksplorasi data, dan penyiapan dataset sebelum analisis.',
+      'Penggunaan Python untuk pembersihan data, eksplorasi awal, dan penyiapan dataset.',
     skills: ['Python', 'Data Analysis'],
     thumbnail: myskillLogo,
     thumbnailAlt: 'Logo MySkill',
@@ -109,8 +119,7 @@ export const certifications = [
     id: 'python-fundamental',
     title: 'Python Fundamental',
     provider: 'MySkill',
-    description:
-      'Program ini menguatkan dasar Python sebagai fondasi untuk automasi, analisis data, dan alur kerja yang lebih efisien.',
+    description: 'Dasar pemrograman Python sebagai fondasi automasi dan pengolahan data.',
     skills: ['Python', 'Programming Basics'],
     thumbnail: myskillLogo,
     thumbnailAlt: 'Logo MySkill',
@@ -120,7 +129,7 @@ export const certifications = [
     title: 'Data Science & Data Analysis',
     provider: 'MySkill',
     description:
-      'Materi ini mempertemukan dasar data analysis dan data science untuk membantu pembacaan data yang lebih terarah.',
+      'Penerapan dasar data analysis dan data science untuk pengambilan keputusan berbasis data.',
     skills: ['Data Analysis', 'Decision Making'],
     thumbnail: myskillLogo,
     thumbnailAlt: 'Logo MySkill',

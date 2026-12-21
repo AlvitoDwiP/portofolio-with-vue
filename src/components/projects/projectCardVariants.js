@@ -5,15 +5,15 @@ const MOBILE_CATEGORIES = ['mobile app', 'mobile']
 const VARIANTS = {
   data: {
     label: 'DATA',
-    badgeClass: 'border-[rgba(45,106,79,0.16)] bg-[rgba(216,243,220,0.88)] text-[#2D6A4F]',
+    badgeClass: 'border-border bg-brand-200 text-accent',
   },
   web: {
     label: 'WEB',
-    badgeClass: 'border-[rgba(221,227,240,0.86)] bg-[rgba(255,255,255,0.92)] text-[#1A1A2E]',
+    badgeClass: 'border-border bg-brand-100 text-textSecondary',
   },
   mobile: {
     label: 'MOBILE',
-    badgeClass: 'border-[rgba(221,227,240,0.86)] bg-[rgba(239,243,251,0.9)] text-[#1A1A2E]',
+    badgeClass: 'border-border bg-brand-200 text-textSecondary',
   },
 }
 

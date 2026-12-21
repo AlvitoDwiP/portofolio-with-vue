@@ -24,23 +24,37 @@ export const siteConfig = {
         downloadName: 'Alvito Dwinova P. - Resume Data Analyst.pdf',
       },
       {
-        id: 'business-analyst',
-        label: 'Resume (Business Analyst)',
-        url: createAssetUrl('resume-business-analyst.pdf'),
-        downloadName: 'Alvito Dwinova P. - Resume Business Analyst.pdf',
+        id: 'it-officer',
+        label: 'Resume (IT Officer)',
+        languages: [
+          {
+            id: 'it-officer-en',
+            label: 'EN',
+            title: 'Download Resume IT Officer (English)',
+            url: createAssetUrl('resume-it-officer-en.pdf'),
+            downloadName: 'Alvito Dwinova P. - Resume IT Officer (EN).pdf',
+          },
+          {
+            id: 'it-officer-id',
+            label: 'ID',
+            title: 'Download Resume IT Officer (Indonesia)',
+            url: createAssetUrl('resume-it-officer-id.pdf'),
+            downloadName: 'Alvito Dwinova P. - Resume IT Officer (ID).pdf',
+          },
+        ],
       },
     ],
   },
   portrait: {
-    src: createAssetUrl('profile-photo-hero.jpg'),
+    src: createAssetUrl('profile-photo-hero.webp'),
     alt: 'Foto profesional Alvito Dwinova Permana',
   },
   eyebrow: 'Portofolio',
-  headline: 'Saya mengerjakan analisis data dan pengembangan aplikasi untuk kebutuhan yang jelas',
+  headline: 'Analisis data dan pengembangan web untuk kebutuhan operasional harian',
   summary:
-    'Saya mengolah data menjadi insight untuk pengambilan keputusan dan membangun aplikasi untuk menyajikannya secara terstruktur.',
+    'Mengubah data operasional menjadi laporan dan dashboard terukur, serta mengembangkan aplikasi web untuk mendukung pengambilan keputusan.',
   description:
-    'Portofolio Alvito Dwinova Permana yang memuat proyek analisis data, pengembangan aplikasi, dan pengalaman kerja yang relevan.',
-  availability: 'Terbuka untuk peran tetap, freelance, dan kolaborasi yang relevan.',
+    'Portofolio Alvito Dwinova Permana yang berisi proyek data analytics, pengembangan web fullstack, dan pengalaman kerja.',
+  availability: 'Terbuka untuk posisi full-time, freelance, dan kolaborasi proyek',
   stack: ['Python', 'SQL', 'Tableau', 'Laravel', 'Vue'],
 }

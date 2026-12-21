@@ -6,7 +6,6 @@ import HomeAboutSection from '@/components/sections/HomeAboutSection.vue'
 import CertificationSection from '@/components/sections/CertificationSection.vue'
 import HomeContactSection from '@/components/sections/HomeContactSection.vue'
 import HomeExperienceSection from '@/components/sections/HomeExperienceSection.vue'
-import HomeQuickProofSection from '@/components/sections/HomeQuickProofSection.vue'
 import HomeProjectsSection from '@/components/sections/HomeProjectsSection.vue'
 import { useExperiences } from '@/composables/useExperiences'
 import { useProjects } from '@/composables/useProjects'
@@ -29,18 +28,16 @@ useHead({
 
 <template>
   <AppShell>
-    <HeroSection />
+    <HeroSection class="reveal-section" />
 
-    <HomeQuickProofSection />
+    <HomeProjectsSection :projects="allProjects" class="reveal-section" />
 
-    <HomeProjectsSection :projects="allProjects" />
+    <HomeExperienceSection :experiences="allExperiences" class="reveal-section" />
 
-    <HomeExperienceSection :experiences="allExperiences" />
+    <HomeAboutSection class="reveal-section" />
 
-    <HomeAboutSection />
+    <CertificationSection class="reveal-section" />
 
-    <CertificationSection />
-
-    <HomeContactSection />
+    <HomeContactSection class="reveal-section" />
   </AppShell>
 </template>

@@ -63,10 +63,7 @@ export function useHorizontalSwipe({ onNext, onPrevious } = {}) {
     const absDeltaX = Math.abs(touchState.deltaX)
     const absDeltaY = Math.abs(touchState.deltaY)
 
-    if (
-      absDeltaX >= SWIPE_THRESHOLD &&
-      absDeltaX > absDeltaY * SWIPE_DIRECTION_RATIO
-    ) {
+    if (absDeltaX >= SWIPE_THRESHOLD && absDeltaX > absDeltaY * SWIPE_DIRECTION_RATIO) {
       if (touchState.deltaX < 0) {
         onNext?.()
       } else {

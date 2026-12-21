@@ -2,6 +2,61 @@ import { createAssetUrl } from '@/utils/createAssetUrl'
 
 export const experiences = [
   {
+    slug: 'maganghub-pengolah-data-dan-informasi-mkri',
+    type: 'internship',
+    mediaType: 'activity',
+    mediaFit: 'contain',
+    role: 'Pengolah Data dan Informasi - Pusat TIK Mahkamah Konstitusi RI',
+    company: 'MagangHub Kemnaker (Batch 1, Angkatan 2 Tahun 2026)',
+    period: '10 Agu 2026 - Sekarang',
+    location: 'Gambir, Jakarta Pusat',
+    category: 'Internship',
+    images: [
+      {
+        src: createAssetUrl('images/experiences/certificates/maganghub-mkri-accepted.webp'),
+        alt: 'Bukti diterima MagangHub di Pusat TIK Mahkamah Konstitusi RI',
+        caption: 'Pengumuman diterima MagangHub MKRI',
+      },
+      {
+        src: createAssetUrl('images/experiences/certificates/maganghub-mkri-status.webp'),
+        alt: 'Status Permohonan Magang MagangHub Kemnaker di MK Jakarta',
+        caption: 'Status permohonan magang (Diterima)',
+      },
+    ],
+    shortDescription:
+      'Mengelola alur pengolahan dan audit kualitas data perkara (PUU & PHPU), serta membangun tiga aplikasi web fullstack internal: SIMADA, Portal Satu Data MKRI, dan Digital Signature MKRI & DSWatch.',
+    highlights: [
+      'Menyatukan belasan skrip pengolahan dokumen perkara menjadi satu alat interaktif dua tahap dengan fitur lanjut ulang',
+      'Melakukan audit dan rekonsiliasi data lintas API, Elasticsearch, dan mesin pencari publik hingga sinkron (contoh: 1.773 data Risalah PUU 2026)',
+      'Menerapkan deteksi otomatis dokumen bermasalah serta pembersihan data ganda secara terkendali',
+      'Mengembangkan aplikasi web fullstack internal: SIMADA, Portal Satu Data MKRI, serta Digital Signature MKRI & DSWatch',
+    ],
+    tools: [
+      'Python',
+      'Elasticsearch',
+      'Next.js',
+      'NestJS',
+      'FastAPI',
+      'PostgreSQL',
+      'PHP',
+      'Tableau',
+    ],
+    detail: {
+      overview:
+        'Sebagai Pengolah Data dan Informasi di Pusat TIK Mahkamah Konstitusi RI lewat program MagangHub, pekerjaan saya terbagi di dua fokus: mengelola data perkara (PUU dan PHPU) serta membangun aplikasi web internal. Pada sisi data, saya merapikan pengolahan dokumen perkara dari banyak skrip terpisah menjadi satu alat dua tahap agar hasil ekstraksi bisa dicek dulu sebelum tayang. Pada sisi web, saya membangun SIMADA untuk alur pengadaan, Portal Satu Data MKRI untuk katalog data dan dashboard Tableau, serta Digital Signature MKRI & DSWatch untuk tanda tangan elektronik berbasis Public Key Infrastructure dan pemantauan layanan.',
+      responsibilities: [
+        'Menyatukan pengolahan harian dan pembersihan duplikat dokumen perkara PUU & PHPU ke dalam satu alat yang bisa dilanjutkan ulang tanpa menimpa koreksi manual',
+        'Memeriksa kesesuaian jumlah data antar sumber (API, Elasticsearch, dan mesin pencari publik) sekaligus menandai otomatis dokumen yang datanya belum terbaca lengkap',
+        'Membangun tiga aplikasi web internal: SIMADA (Next.js & NestJS), Portal Satu Data MKRI (PHP & Tableau), serta Digital Signature MKRI & DSWatch (React & FastAPI)',
+      ],
+      impact: [
+        'Alur olah dokumen perkara lebih singkat karena selesai dari satu perintah, tanpa edit kode dan ganti tiga skrip terpisah',
+        'Data tayang lebih akurat dan sinkron lintas sumber (contoh: Risalah PUU 2026 sama-sama tercatat 1.773 data di Elasticsearch dan mesin pencari publik)',
+        'Tiga aplikasi web internal siap mendukung kerja pengadaan, keterbukaan data, tanda tangan elektronik, dan pemantauan layanan di MKRI',
+      ],
+    },
+  },
+  {
     slug: 'intern-perhutani-magenta',
     type: 'internship',
     mediaType: 'certificate',
@@ -11,15 +66,15 @@ export const experiences = [
     period: 'Mar 2024 - Jun 2024',
     location: 'Banyuwangi, Jawa Timur',
     category: 'Internship',
-    image: createAssetUrl('images/experiences/certificates/perhutani-magenta-certificate.png'),
+    image: createAssetUrl('images/experiences/certificates/perhutani-magenta-certificate.webp'),
     imageAlt: 'Sertifikat MAGENTA Perum Perhutani',
     shortDescription:
-      'Magang ini memperkuat cara saya membaca data operasional, merapikan alurnya, lalu menyajikannya agar lebih mudah dipakai tim.',
+      'Melakukan data cleaning dengan Excel dan PostgreSQL, membuat visualisasi laporan, dan membantu tim IT memelihara sistem data.',
     highlights: [
-      'Mengolah dan membersihkan data operasional dengan Excel dan PostgreSQL',
-      'Menyusun visualisasi untuk membantu tim membaca kondisi dengan lebih cepat',
-      'Berkolaborasi dengan tim IT dalam pengembangan dan pemeliharaan sistem data',
-      'Merapikan alur data agar lebih siap dipakai dalam pekerjaan harian',
+      'Membersihkan dan mengolah data operasional memakai Excel dan PostgreSQL',
+      'Membuat visualisasi laporan agar tim lebih cepat memantau kondisi lapangan',
+      'Bekerja sama dengan tim IT dalam pengembangan dan pemeliharaan database',
+      'Merapikan pipeline data untuk kebutuhan pelaporan harian',
     ],
     tools: ['Excel', 'PostgreSQL'],
     certificate: {
@@ -28,16 +83,16 @@ export const experiences = [
     },
     detail: {
       overview:
-        'Dalam program MAGENTA di Perum Perhutani, saya terlibat langsung pada pengolahan data operasional yang dipakai dalam pekerjaan harian. Saya membersihkan data, merapikan alurnya, lalu menyusun visualisasi agar tim lebih cepat memahami kondisi yang sedang dihadapi. Saya juga sempat mengikuti kegiatan lapangan seperti pengecekan lahan dan lelang hasil hutan. Dari situ saya melihat bahwa data tidak berdiri sendiri. Data selalu terkait dengan kondisi nyata dan keputusan yang diambil. Pengalaman ini juga mempertemukan saya dengan tim IT, sehingga saya memahami hubungan antara data yang rapi dan sistem yang dapat diandalkan.',
+        'Selama magang MAGENTA di Perum Perhutani KPH Banyuwangi Utara, saya menangani pengolahan data operasional harian. Pekerjaan utamanya mencakup data cleaning, merapikan alur input di Excel dan PostgreSQL, serta membuat visualisasi laporan untuk tim. Selain di depan layar, saya juga ikut kegiatan lapangan seperti pengecekan lahan dan lelang hasil hutan, sehingga saya paham bagaimana angka di database terhubung ke proses bisnis nyata. Di sisi teknis, kolaborasi dengan tim IT membuat saya terbiasa menjaga kualitas data agar siap dipakai sistem.',
       responsibilities: [
         'Mengumpulkan, membersihkan, dan menyiapkan data operasional',
-        'Menyusun visualisasi data untuk membantu pembacaan kondisi lapangan',
-        'Mendukung pengembangan dan pemeliharaan sistem data bersama tim IT',
+        'Membuat visualisasi laporan untuk memantau kondisi lapangan',
+        'Mendukung pengembangan dan pemeliharaan database bersama tim IT',
       ],
       impact: [
-        'Membantu tim membaca informasi operasional dengan lebih cepat dan lebih jelas',
-        'Merapikan alur data agar lebih siap dipakai untuk analisis lanjutan',
-        'Menunjukkan kepada saya bagaimana data, sistem, dan keputusan saling berkaitan di lapangan',
+        'Tim lebih cepat membaca laporan operasional tanpa harus merekap ulang dari nol',
+        'Alur data harian menjadi lebih rapi dan siap dipakai untuk analisis lanjutan',
+        'Koordinasi antara kebutuhan data lapangan dan sistem IT berjalan lebih selaras',
       ],
     },
   },
@@ -51,10 +106,10 @@ export const experiences = [
     period: 'Agu 2023 - Des 2023',
     location: 'Jakarta (Remote)',
     category: 'MBKM-SIB',
-    image: createAssetUrl('images/experiences/certificates/mbkm-sib-zenius-certificate.png'),
+    image: createAssetUrl('images/experiences/certificates/mbkm-sib-zenius-certificate.webp'),
     imageAlt: 'Sertifikat MBKM-SIB Zenius',
     shortDescription:
-      'Program ini memperkuat dasar analisis saya melalui pembelajaran terstruktur dan studi kasus yang dekat dengan isu nyata.',
+      'Studi independen analitik data dengan fokus studi kasus perubahan iklim dan pembangunan berkelanjutan.',
     highlights: [
       'Mengerjakan studi kasus dalam konteks perubahan iklim dan pembangunan berkelanjutan',
       'Melatih cara berpikir kritis saat membaca data dan konteks masalah',
@@ -68,16 +123,16 @@ export const experiences = [
     },
     detail: {
       overview:
-        'Program Studi Independen Bersertifikat bersama Zenius menjadi ruang belajar yang penting dalam perjalanan saya. Di sini saya memperkuat dasar analisis melalui materi yang terstruktur dan studi kasus yang terkait dengan climate change serta sustainable development. Fokus utamanya bukan hanya memahami tools, tetapi belajar membaca masalah, melihat konteks, lalu memilih pendekatan yang masuk akal. Program ini memberi fondasi yang lebih kuat sebelum saya masuk ke pengalaman yang lebih praktis di dunia kerja.',
+        'Pada program Studi Independen Bersertifikat (MBKM-SIB) bersama Zenius, saya mendalami dasar data analytics lewat modul dan studi kasus perubahan iklim serta pembangunan berkelanjutan. Selain mempelajari penggunaan tools analitik, saya berlatih merumuskan masalah bisnis dari data mentah dan menentukan metode analisis yang tepat. Program ini menjadi bekal praktis sebelum saya terjun ke proyek magang.',
       responsibilities: [
-        'Mengikuti pembelajaran terstruktur terkait data analytics',
-        'Mengerjakan studi kasus dalam konteks climate change dan sustainable development',
-        'Melatih kemampuan analitis dan pemecahan masalah berbasis data',
+        'Mengikuti kelas dan modul data analytics secara penuh',
+        'Mengerjakan studi kasus perubahan iklim dan pembangunan berkelanjutan',
+        'Melatih analisis kuantitatif dan perumusan rekomendasi berbasis data',
       ],
       impact: [
-        'Memperkuat dasar analisis sebelum masuk ke pengalaman kerja yang lebih nyata',
-        'Membentuk cara berpikir yang lebih runtut saat membaca data dan masalah',
-        'Menambah kesiapan untuk berkontribusi dalam peran yang dekat dengan analisis',
+        'Memperkuat fondasi analisis sebelum masuk ke lingkungan kerja magang',
+        'Membiasakan alur kerja analitik yang runtut dari dataset hingga insight',
+        'Menambah kesiapan mengerjakan proyek data secara mandiri maupun tim',
       ],
     },
   },
@@ -91,27 +146,27 @@ export const experiences = [
     period: 'Agu 2022 - Jun 2023',
     location: 'Universitas Jember',
     category: 'Academic',
-    image: createAssetUrl('images/experiences/lab/teaching-assistant-gis.jpg'),
+    image: createAssetUrl('images/experiences/lab/teaching-assistant-gis.webp'),
     imageAlt: 'Kegiatan Teaching Assistant di Laboratorium GIS',
     shortDescription:
-      'Peran ini membentuk cara saya menjelaskan hal teknis dengan lebih runtut dan menjaga proses belajar tetap terarah.',
+      'Mendampingi praktikum mata kuliah Sistem Operasi dan membantu pemecahan kendala teknis mahasiswa di Laboratorium GIS.',
     highlights: [
-      'Mendampingi praktikum secara langsung',
-      'Menjelaskan konsep teknis dengan bahasa yang lebih mudah diikuti',
-      'Menjaga sesi praktikum tetap tertib dan terarah',
+      'Mendampingi sesi praktikum mata kuliah Sistem Operasi secara langsung',
+      'Menjelaskan konsep dan langkah teknis Sistem Operasi agar mudah diikuti',
+      'Membantu troubleshooting selama sesi laboratorium dan menjaga ketertiban kelas',
     ],
     tools: [],
     detail: {
       overview:
-        'Sebagai Teaching Assistant di Laboratorium GIS, saya mendampingi praktikum dan membantu mahasiswa memahami konsep geospasial dalam bentuk yang lebih aplikatif. Saya belajar bahwa menjelaskan materi teknis tidak cukup hanya benar secara isi. Penjelasannya juga harus runtut dan mudah diikuti. Selain membantu penggunaan tools dan penyelesaian tugas, saya ikut menjaga agar sesi praktikum berjalan tertib. Pengalaman ini banyak membentuk cara saya berkomunikasi dalam konteks kerja tim dan lingkungan belajar.',
+        'Sebagai Teaching Assistant untuk mata kuliah Sistem Operasi di Laboratorium GIS Universitas Jember, saya mendampingi mahasiswa selama sesi praktikum dan membantu pemecahan kendala teknis yang muncul saat mengerjakan modul. Fokus utamanya adalah menerjemahkan konsep dasar Sistem Operasi menjadi langkah praktik yang mudah diikuti di kelas. Peran ini membiasakan saya menjelaskan prosedur teknis secara runtut dan memastikan praktikum berjalan sesuai jadwal.',
       responsibilities: [
-        'Membantu mahasiswa memahami materi praktikum',
-        'Mendampingi proses praktikum secara langsung',
-        'Menjaga alur praktikum tetap berjalan dengan baik',
+        'Menjelaskan materi dan langkah kerja praktikum mata kuliah Sistem Operasi kepada mahasiswa',
+        'Mendampingi praktik laboratorium dan membantu troubleshooting kendala teknis mahasiswa',
+        'Menjaga ketertiban serta kelancaran jadwal pelaksanaan praktikum',
       ],
       impact: [
-        'Melatih saya menjelaskan konsep teknis dengan lebih sabar dan lebih jelas',
-        'Membantu sesi praktikum berjalan lebih terarah dan mudah diikuti',
+        'Melatih komunikasi teknis agar lebih jelas saat berdiskusi dengan tim',
+        'Membantu sesi praktikum berjalan lancar sesuai modul',
       ],
     },
   },
@@ -125,10 +180,10 @@ export const experiences = [
     period: 'Jul 2023 - Mar 2024',
     location: 'Universitas Jember',
     category: 'Academic',
-    image: createAssetUrl('images/experiences/lab/laboratory-assistant-smart-agriculture.jpg'),
+    image: createAssetUrl('images/experiences/lab/laboratory-assistant-smart-agriculture.webp'),
     imageAlt: 'Kegiatan Laboratory Assistant di Smart Agriculture Laboratory',
     shortDescription:
-      'Peran ini melatih saya menjaga praktikum dan eksperimen tetap rapi, sistematis, dan relevan dengan studi kasus yang dikerjakan.',
+      'Mendukung jalannya praktikum dan mengolah data eksperimen pada studi kasus pertanian cerdas.',
     highlights: [
       'Mendukung jalannya praktikum dan eksperimen di laboratorium',
       'Membantu pengolahan data pada studi kasus pertanian',
@@ -137,15 +192,15 @@ export const experiences = [
     tools: [],
     detail: {
       overview:
-        'Sebagai Laboratory Assistant di Smart Agriculture Laboratory, saya membantu jalannya praktikum dan mendukung pengolahan data pada eksperimen yang sedang dikerjakan. Peran ini tidak hanya soal aspek teknis. Saya juga perlu memastikan prosesnya tertata, instruksinya jelas, dan pelaksanaannya tetap relevan dengan studi kasus di laboratorium. Dari pengalaman ini, saya belajar bekerja lebih sistematis dan lebih peka pada kebutuhan lingkungan kerja yang kolaboratif.',
+        'Di Smart Agriculture Laboratory, saya mendukung pelaksanaan praktikum serta pengolahan data hasil eksperimen dan sensor pertanian cerdas. Selain aspek teknis, saya memastikan instruksi kerja jelas, pencatatan dataset rapi, dan alur uji coba sesuai dengan skenario riset laboratorium. Peran ini melatih ketelitian saat mengelola data lapangan dan koordinasi dalam tim riset.',
       responsibilities: [
-        'Mendukung pelaksanaan praktikum',
-        'Membantu pengolahan data eksperimen',
-        'Menghubungkan konsep teknis dengan implementasi di laboratorium',
+        'Mendukung pelaksanaan praktikum dan uji coba perangkat di laboratorium',
+        'Membantu pengolahan serta pencatatan data eksperimen',
+        'Menyesuaikan penerapan teknis IoT dengan kebutuhan studi kasus riset',
       ],
       impact: [
-        'Membantu proses praktikum dan eksperimen berjalan lebih tertib',
-        'Melatih saya bekerja lebih sistematis dalam konteks support role',
+        'Pelaksanaan praktikum dan pencatatan hasil eksperimen menjadi lebih rapi',
+        'Melatih ketelitian dan kerja kolaboratif pada tim pendukung riset',
       ],
     },
   },

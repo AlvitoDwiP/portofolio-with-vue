@@ -14,16 +14,17 @@ defineEmits(['change'])
 </script>
 
 <template>
-  <div class="flex flex-wrap justify-center gap-2">
+  <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium">
     <button
       v-for="category in categories"
       :key="category"
       type="button"
-      class="rounded-full border px-3.5 py-2 text-sm font-medium transition-[transform,background-color,border-color,color,box-shadow] duration-200 hover:-translate-y-0.5 sm:px-4"
+      :aria-pressed="activeCategory === category"
+      class="filter-tab relative py-1.5 transition-colors duration-200 hover:text-textPrimary"
       :class="
         activeCategory === category
-          ? 'section-chip-accent'
-          : 'glass-chip hover:border-[color:var(--glass-hover-border)] hover:bg-[rgba(255,255,255,0.72)] hover:text-textPrimary'
+          ? 'active-tab text-textPrimary font-semibold'
+          : 'text-textSecondary'
       "
       @click="$emit('change', category)"
     >
@@ -31,3 +32,28 @@ defineEmits(['change'])
     </button>
   </div>
 </template>
+
+<style scoped>
+.filter-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.filter-tab:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.active-tab::after {
+  transform: scaleX(1);
+  background-color: var(--color-accent);
+}
+</style>

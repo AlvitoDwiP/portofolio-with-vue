@@ -4,15 +4,15 @@ import { useHead } from '@vueuse/head'
 import { ArrowLeft } from 'lucide-vue-next'
 import { useRoute } from 'vue-router'
 import AppShell from '@/components/layout/AppShell.vue'
-import ProjectCaseStudyApproach from '@/components/projects/case-study/ProjectCaseStudyApproach.vue'
-import ProjectCaseStudyAppPreview from '@/components/projects/case-study/ProjectCaseStudyAppPreview.vue'
-import ProjectCaseStudyContext from '@/components/projects/case-study/ProjectCaseStudyContext.vue'
-import ProjectCaseStudyHero from '@/components/projects/case-study/ProjectCaseStudyHero.vue'
-import ProjectCaseStudyImpact from '@/components/projects/case-study/ProjectCaseStudyImpact.vue'
-import ProjectCaseStudyInsights from '@/components/projects/case-study/ProjectCaseStudyInsights.vue'
-import ProjectCaseStudyMeta from '@/components/projects/case-study/ProjectCaseStudyMeta.vue'
-import ProjectCaseStudyProblem from '@/components/projects/case-study/ProjectCaseStudyProblem.vue'
-import BaseContainer from '@/components/ui/BaseContainer.vue'
+import ProjectCaseStudyApproach from '@/components/projects/ProjectCaseStudyApproach.vue'
+import ProjectCaseStudyAppPreview from '@/components/projects/ProjectCaseStudyAppPreview.vue'
+import ProjectCaseStudyContext from '@/components/projects/ProjectCaseStudyContext.vue'
+import ProjectCaseStudyHero from '@/components/projects/ProjectCaseStudyHero.vue'
+import ProjectCaseStudyImpact from '@/components/projects/ProjectCaseStudyImpact.vue'
+import ProjectCaseStudyInsights from '@/components/projects/ProjectCaseStudyInsights.vue'
+import ProjectCaseStudyMeta from '@/components/projects/ProjectCaseStudyMeta.vue'
+import ProjectCaseStudyProblem from '@/components/projects/ProjectCaseStudyProblem.vue'
+import BaseContainer from '@/components/BaseContainer.vue'
 import { useProjects } from '@/composables/useProjects'
 import { createPageTitle } from '@/utils/createPageTitle'
 
@@ -110,9 +110,10 @@ const buildHeroLinks = (currentProject) => {
 }
 
 const heroLinks = computed(() => buildHeroLinks(project.value))
-const canShowUiPreview = computed(() =>
-  !project.value?.hideUiPreview &&
-  Boolean(caseStudy.value?.appPreview?.imageSrc || caseStudy.value?.appPreview?.images?.length)
+const canShowUiPreview = computed(
+  () =>
+    !project.value?.hideUiPreview &&
+    Boolean(caseStudy.value?.appPreview?.imageSrc || caseStudy.value?.appPreview?.images?.length)
 )
 
 const contextParagraph = computed(() => {
@@ -601,8 +602,8 @@ useHead(() => ({
 <template>
   <AppShell>
     <section class="section-theme section-theme-detail-project">
-      <BaseContainer class="[--container-width:78rem] py-14 sm:py-16 lg:py-20">
-        <div v-if="project && caseStudy" class="space-y-12 sm:space-y-14">
+      <BaseContainer class="[--container-width:78rem] py-6 sm:py-12 lg:py-16">
+        <div v-if="project && caseStudy" class="space-y-8 sm:space-y-12">
           <ProjectCaseStudyHero
             :back-to="{ name: 'home', hash: '#proyek' }"
             :category="projectCategoryLabel"
@@ -637,8 +638,8 @@ useHead(() => ({
             </Transition>
           </div>
 
-          <div class="grid gap-12 xl:grid-cols-[minmax(0,1fr)_16.5rem] xl:gap-10">
-            <div class="space-y-14 sm:space-y-16">
+          <div class="grid min-w-0 gap-10 xl:grid-cols-[minmax(0,1fr)_16.5rem] xl:gap-10">
+            <div class="min-w-0 space-y-10 sm:space-y-14">
               <ProjectCaseStudyContext
                 :paragraph="contextParagraph"
                 :variant="isDataAnalyticsProject ? 'wide' : 'compact'"

@@ -1,35 +1,20 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import gsap from 'gsap'
 import { ArrowRight, Download } from 'lucide-vue-next'
-import BaseContainer from '@/components/ui/BaseContainer.vue'
-import BaseButton from '@/components/ui/BaseButton.vue'
+import BaseContainer from '@/components/BaseContainer.vue'
+import BaseButton from '@/components/BaseButton.vue'
 import { useSectionNavigation } from '@/composables/useSectionNavigation'
 import { siteConfig } from '@/data/site'
 
 const hasPortraitError = ref(false)
-const cardRef = ref(null)
+const heroRef = ref(null)
 const resumeMenuRef = ref(null)
-const isCardHovered = ref(false)
 const isResumeMenuOpen = ref(false)
-const prefersReducedMotion = ref(false)
-
-const defaultCardState = {
-  rotateX: 0,
-  rotateY: 0,
-  scale: 1,
-  imageX: 0,
-  imageY: 0,
-  overlayX: 0,
-  overlayY: 0,
-  glowX: 50,
-  glowY: 18,
-  glowOpacity: 0.16,
-  shadowY: 26,
-  shadowBlur: 54,
-  shadowOpacity: 0.24,
-}
-
-const cardState = ref({ ...defaultCardState })
+const scrollOffset = ref(0)
+let scrollFrameId = 0
+let prefersReducedMotion = false
+let heroGsapContext = null
 
 const portraitAlt = computed(
   () => siteConfig.portrait?.alt ?? `Foto profesional ${siteConfig.name}`
@@ -49,138 +34,28 @@ const resumeMenuId = 'hero-resume-download-menu'
 
 const { navigateToSection } = useSectionNavigation(['#proyek'])
 
-const revealTransition = (delay, duration) => ({
-  duration,
-  delay,
-  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-})
-
-const heroReveal = (delay = 0, y = 14, duration = 360) =>
-  prefersReducedMotion.value
-    ? {
-        initial: { opacity: 1, y: 0 },
-        enter: { opacity: 1, y: 0, transition: { duration: 0 } },
-      }
-    : {
-        initial: { opacity: 0, y },
-        enter: { opacity: 1, y: 0, transition: revealTransition(delay, duration) },
-      }
-
-const cardStyle = computed(() => ({
-  transform: `perspective(1400px) rotateX(${cardState.value.rotateX}deg) rotateY(${cardState.value.rotateY}deg) scale(${cardState.value.scale})`,
-  transition: isCardHovered.value
-    ? 'transform 120ms ease-out, box-shadow 180ms ease-out, filter 180ms ease-out'
-    : 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1), filter 360ms cubic-bezier(0.22, 1, 0.36, 1)',
-  boxShadow: `0 ${cardState.value.shadowY}px ${cardState.value.shadowBlur}px rgba(26, 26, 46, ${cardState.value.shadowOpacity})`,
-  '--hero-card-glow-x': `${cardState.value.glowX}%`,
-  '--hero-card-glow-y': `${cardState.value.glowY}%`,
-  '--hero-card-glow-opacity': cardState.value.glowOpacity,
+const watermarkStyle = computed(() => ({
+  transform: prefersReducedMotion ? 'none' : `translate3d(0, ${scrollOffset.value * 0.14}px, 0)`,
 }))
 
-const portraitStyle = computed(() => ({
-  transform: `translate3d(${cardState.value.imageX}px, ${cardState.value.imageY}px, 0) scale(${isCardHovered.value ? 1.045 : 1.025})`,
-  transition: isCardHovered.value
-    ? 'transform 140ms ease-out'
-    : 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)',
+const circleBackdropStyle = computed(() => ({
+  transform: prefersReducedMotion
+    ? 'translate(-50%, -50%)'
+    : `translate3d(-50%, calc(-50% + ${scrollOffset.value * 0.08}px), 0)`,
 }))
 
-const focusCardStyle = computed(() => ({
-  transform: `translate3d(${cardState.value.overlayX}px, ${cardState.value.overlayY}px, 28px)`,
-  transition: isCardHovered.value
-    ? 'transform 150ms ease-out'
-    : 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)',
+const portraitCardStyle = computed(() => ({
+  transform: prefersReducedMotion ? 'none' : `translate3d(0, ${scrollOffset.value * -0.05}px, 0)`,
 }))
 
-let frameId = 0
-let mediaQueryList
-let pendingPointerPosition = null
-
-const resetCardState = () => {
-  cardState.value = { ...defaultCardState }
-}
-
-const commitPointerUpdate = () => {
-  frameId = 0
-
-  if (!pendingPointerPosition || !cardRef.value) {
+const handleScroll = () => {
+  if (prefersReducedMotion || scrollFrameId) {
     return
   }
-
-  const { clientX, clientY } = pendingPointerPosition
-  const rect = cardRef.value.getBoundingClientRect()
-  const normalizedX = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1)
-  const normalizedY = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1)
-  const offsetX = normalizedX * 2 - 1
-  const offsetY = normalizedY * 2 - 1
-  const activity = Math.min((Math.abs(offsetX) + Math.abs(offsetY)) / 2, 1)
-
-  cardState.value = {
-    rotateX: Number((-offsetY * 4).toFixed(2)),
-    rotateY: Number((offsetX * 6).toFixed(2)),
-    scale: 1.015,
-    imageX: Number((offsetX * 10).toFixed(2)),
-    imageY: Number((offsetY * 8).toFixed(2)),
-    overlayX: Number((offsetX * 6).toFixed(2)),
-    overlayY: Number((offsetY * 4).toFixed(2)),
-    glowX: Number((normalizedX * 100).toFixed(2)),
-    glowY: Number((normalizedY * 100).toFixed(2)),
-    glowOpacity: Number((0.16 + activity * 0.08).toFixed(3)),
-    shadowY: Number((26 + activity * 8).toFixed(2)),
-    shadowBlur: Number((54 + activity * 16).toFixed(2)),
-    shadowOpacity: Number((0.24 + activity * 0.08).toFixed(3)),
-  }
-}
-
-const queuePointerUpdate = (event) => {
-  if (prefersReducedMotion.value || event.pointerType === 'touch') {
-    return
-  }
-
-  pendingPointerPosition = {
-    clientX: event.clientX,
-    clientY: event.clientY,
-  }
-
-  if (!frameId) {
-    frameId = window.requestAnimationFrame(commitPointerUpdate)
-  }
-}
-
-const handleCardPointerEnter = (event) => {
-  if (prefersReducedMotion.value || event.pointerType === 'touch') {
-    return
-  }
-
-  isCardHovered.value = true
-  queuePointerUpdate(event)
-}
-
-const handleCardPointerMove = (event) => {
-  if (!isCardHovered.value) {
-    return
-  }
-
-  queuePointerUpdate(event)
-}
-
-const handleCardPointerLeave = () => {
-  isCardHovered.value = false
-  pendingPointerPosition = null
-
-  if (frameId) {
-    window.cancelAnimationFrame(frameId)
-    frameId = 0
-  }
-
-  resetCardState()
-}
-
-const updateReducedMotionPreference = (event) => {
-  prefersReducedMotion.value = event.matches
-
-  if (event.matches) {
-    handleCardPointerLeave()
-  }
+  scrollFrameId = window.requestAnimationFrame(() => {
+    scrollFrameId = 0
+    scrollOffset.value = Math.min(Math.max(window.scrollY, 0), 700)
+  })
 }
 
 const toggleResumeMenu = () => {
@@ -229,199 +104,218 @@ onMounted(() => {
     document.addEventListener('keydown', handleDocumentKeydown)
   }
 
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return
-  }
+  if (typeof window !== 'undefined') {
+    prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    if (!prefersReducedMotion) {
+      window.addEventListener('scroll', handleScroll, { passive: true })
+      handleScroll()
 
-  mediaQueryList = window.matchMedia('(prefers-reduced-motion: reduce)')
-  updateReducedMotionPreference(mediaQueryList)
-  mediaQueryList.addEventListener?.('change', updateReducedMotionPreference)
+      heroGsapContext = gsap.context(() => {
+        gsap.from('[data-hero-stagger]', {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        })
+      }, heroRef.value)
+    }
+  }
 })
 
 onBeforeUnmount(() => {
-  if (frameId) {
-    window.cancelAnimationFrame(frameId)
+  heroGsapContext?.revert()
+  if (scrollFrameId && typeof window !== 'undefined') {
+    window.cancelAnimationFrame(scrollFrameId)
   }
-
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', handleScroll)
+  }
   if (typeof document !== 'undefined') {
     document.removeEventListener('pointerdown', handleDocumentPointerDown)
     document.removeEventListener('keydown', handleDocumentKeydown)
   }
-
-  mediaQueryList?.removeEventListener?.('change', updateReducedMotionPreference)
 })
 </script>
 
 <template>
-  <section id="home" class="section-theme section-theme-hero scroll-mt-24">
-    <BaseContainer
-      class="flex min-h-[calc(100vh-4.75rem)] items-center pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-32 lg:pb-28"
-    >
+  <section
+    id="home"
+    ref="heroRef"
+    class="relative overflow-hidden bg-canvas py-6 sm:py-12 md:py-16 xl:py-20 scroll-mt-24"
+  >
+    <BaseContainer class="relative z-10 flex flex-col items-center">
+      <!-- Editorial Display Backdrop with gentle parallax (desktop/tablet) -->
       <div
-        class="grid w-full gap-y-8 lg:grid-cols-[minmax(0,56%)_minmax(0,44%)] lg:grid-rows-[auto_auto] lg:items-center lg:gap-x-10 xl:gap-x-14"
+        aria-hidden="true"
+        :style="watermarkStyle"
+        class="mb-2 hidden w-full select-none pointer-events-none text-center will-change-transform sm:block lg:mb-4"
       >
-        <div class="order-1 max-w-xl space-y-6 lg:row-span-2">
-          <p
-            v-motion
-            :initial="heroReveal(0, 12, 300).initial"
-            :enter="heroReveal(0, 12, 300).enter"
-            class="section-eyebrow text-xs font-medium uppercase tracking-[0.24em]"
-          >
-            {{ siteConfig.eyebrow }}
-          </p>
+        <span
+          class="block font-display text-[11.5vw] font-semibold leading-none tracking-[-0.03em] text-accent opacity-40"
+        >
+          Portofolio
+        </span>
+      </div>
 
-          <div class="space-y-5">
+      <!-- Main Columns Grid -->
+      <div
+        class="grid w-full gap-y-6 sm:gap-y-10 lg:mt-2 lg:grid-cols-12 lg:items-center lg:gap-x-12 xl:gap-x-16"
+      >
+        <!-- Column Left: Text Content -->
+        <div class="order-2 space-y-3 sm:space-y-6 lg:order-1 lg:col-span-7 lg:pt-12">
+          <div class="space-y-2 sm:space-y-4">
             <h1
-              v-motion
-              :initial="heroReveal(80, 16, 360).initial"
-              :enter="heroReveal(80, 16, 360).enter"
-              class="hero-name-animated font-display text-[2.5rem] leading-[1.05] text-text sm:text-5xl lg:text-6xl"
+              data-hero-stagger
+              class="font-display text-[1.85rem] font-semibold leading-[1.08] tracking-tight text-textPrimary sm:text-5xl lg:text-6xl"
             >
               {{ siteConfig.name }}
             </h1>
 
-            <p
-              v-motion
-              :initial="heroReveal(160, 14, 340).initial"
-              :enter="heroReveal(160, 14, 340).enter"
-              class="text-lg font-medium text-text sm:text-xl"
-            >
+            <p data-hero-stagger class="text-sm font-medium text-textSecondary sm:text-lg">
               {{ siteConfig.role }}
             </p>
 
             <p
-              v-motion
-              :initial="heroReveal(240, 14, 360).initial"
-              :enter="heroReveal(240, 14, 360).enter"
-              class="section-muted max-w-lg text-[0.98rem] leading-8 sm:text-lg"
+              data-hero-stagger
+              class="max-w-xl text-sm leading-6 text-textSecondary sm:text-base sm:leading-8"
             >
               {{ siteConfig.summary }}
             </p>
           </div>
 
+          <!-- Primary & Secondary Actions: [Download Resume] [Lihat Proyek →] -->
           <div
-            v-motion
-            :initial="heroReveal(320, 12, 360).initial"
-            :enter="heroReveal(320, 12, 360).enter"
-            class="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap sm:items-center"
+            data-hero-stagger
+            class="flex flex-nowrap items-center justify-end gap-2 pt-2 sm:justify-start sm:gap-3"
           >
-            <BaseButton
-              variant="primary"
-              class="w-full sm:w-auto"
-              @click="navigateToSection('#proyek')"
-            >
-              <span>Lihat Proyek</span>
-              <ArrowRight class="ml-2 h-4 w-4" />
-            </BaseButton>
-
-            <div ref="resumeMenuRef" class="relative w-full sm:w-auto">
+            <div ref="resumeMenuRef" class="relative w-auto shrink-0">
               <Transition name="resume-menu">
                 <div
                   v-if="isResumeMenuOpen"
                   :id="resumeMenuId"
-                  class="resume-menu section-panel absolute bottom-[calc(100%+0.75rem)] left-0 right-0 z-20 overflow-hidden rounded-2xl border-[rgba(221,227,240,0.96)] bg-[rgba(255,255,255,0.96)] p-2 shadow-[0_20px_44px_rgba(26,26,46,0.12)] backdrop-blur-[18px] sm:right-auto sm:w-[18rem]"
+                  class="resume-menu absolute bottom-[calc(100%+0.5rem)] right-0 z-30 w-[16.5rem] overflow-hidden rounded-sm border border-border bg-surface p-1.5 shadow-sm sm:left-0 sm:right-auto sm:w-[17rem]"
                   role="menu"
                   :aria-label="siteConfig.resumeDownloads.buttonLabel"
                 >
-                  <button
-                    v-for="option in resumeDownloads"
-                    :key="option.id"
-                    type="button"
-                    class="resume-menu__option group flex w-full items-center justify-between rounded-[1rem] px-4 py-3 text-left text-sm font-medium text-text transition-[background-color,color,transform,box-shadow] duration-200 hover:bg-[rgba(239,243,251,0.96)] hover:text-accent focus:outline-none focus-visible:bg-[rgba(239,243,251,0.98)] focus-visible:text-accent"
-                    role="menuitem"
-                    @click="downloadResume(option)"
-                  >
-                    <span>{{ option.label }}</span>
-                    <Download
-                      class="h-4 w-4 text-textSecondary transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-accent group-focus-visible:text-accent"
-                    />
-                  </button>
+                  <template v-for="option in resumeDownloads" :key="option.id">
+                    <div
+                      v-if="option.languages?.length"
+                      class="resume-menu__option flex w-full items-center justify-between gap-2 rounded-sm px-3.5 py-2 text-left text-xs font-medium text-textPrimary"
+                    >
+                      <span>{{ option.label }}</span>
+                      <div class="flex shrink-0 items-center gap-1">
+                        <button
+                          v-for="lang in option.languages"
+                          :key="lang.id"
+                          type="button"
+                          role="menuitem"
+                          :title="lang.title"
+                          :aria-label="lang.title"
+                          class="inline-flex items-center gap-1 rounded-sm border border-border bg-canvas px-2 py-1 text-[11px] font-semibold text-textPrimary transition-colors duration-200 hover:border-accent hover:bg-secondaryBg hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+                          @click="downloadResume(lang)"
+                        >
+                          <span>{{ lang.label }}</span>
+                          <Download class="h-3 w-3" :stroke-width="1.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <button
+                      v-else
+                      type="button"
+                      class="resume-menu__option group flex w-full items-center justify-between rounded-sm px-3.5 py-2 text-left text-xs font-medium text-textPrimary transition-colors duration-200 hover:bg-secondaryBg hover:text-accent"
+                      role="menuitem"
+                      @click="downloadResume(option)"
+                    >
+                      <span>{{ option.label }}</span>
+                      <Download
+                        class="h-4 w-4 text-textSecondary transition-colors duration-200 group-hover:text-accent"
+                        :stroke-width="1.5"
+                      />
+                    </button>
+                  </template>
                 </div>
               </Transition>
 
               <BaseButton
                 variant="secondary"
-                class="w-full sm:w-auto"
+                class="w-auto whitespace-nowrap px-3.5 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm"
                 :aria-controls="resumeMenuId"
                 aria-haspopup="menu"
                 :aria-expanded="isResumeMenuOpen"
                 @click="toggleResumeMenu"
               >
-                <span>{{ siteConfig.resumeDownloads.buttonLabel }}</span>
-                <Download class="ml-2 h-4 w-4" />
+                <span class="sm:hidden">Resume</span>
+                <span class="hidden sm:inline">{{ siteConfig.resumeDownloads.buttonLabel }}</span>
+                <Download class="ml-1.5 h-3.5 w-3.5 sm:ml-2 sm:h-4 sm:w-4" :stroke-width="1.5" />
               </BaseButton>
             </div>
+
+            <BaseButton
+              variant="primary"
+              class="w-auto shrink-0 whitespace-nowrap px-3.5 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm"
+              @click="navigateToSection('#proyek')"
+            >
+              <span>Lihat Proyek</span>
+              <ArrowRight class="ml-1.5 h-3.5 w-3.5 sm:ml-2 sm:h-4 sm:w-4" :stroke-width="1.5" />
+            </BaseButton>
           </div>
         </div>
 
-        <div
-          v-motion
-          :initial="{ opacity: 0, y: 22 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 500, delay: 80 } }"
-          class="order-2 relative lg:col-start-2 lg:row-span-2 lg:flex lg:items-center lg:justify-end"
-        >
+        <!-- Column Right: Editorial Portrait Frame with layered parallax -->
+        <div class="relative order-1 flex items-center justify-center lg:order-2 lg:col-span-5">
+          <!-- Warm Terracotta Backdrop Circle -->
           <div
-            class="pointer-events-none absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(216,243,220,0.72)_0%,rgba(216,243,220,0.38)_36%,rgba(244,246,251,0)_72%)] blur-3xl sm:h-[28rem] sm:w-[28rem]"
+            aria-hidden="true"
+            :style="circleBackdropStyle"
+            class="pointer-events-none absolute left-1/2 top-1/2 h-[12.5rem] w-[12.5rem] select-none rounded-full bg-[#C77B54] opacity-75 will-change-transform sm:h-[22rem] sm:w-[22rem] lg:h-[26rem] lg:w-[26rem]"
           />
+
+          <!-- Portrait Card Box -->
           <div
-            ref="cardRef"
-            :style="cardStyle"
-            class="hero-photo-card section-panel mx-auto flex w-full max-w-[24.5rem] items-stretch rounded-[1.5rem] border-[rgba(221,227,240,0.9)] bg-[rgba(255,255,255,0.96)] p-2.5 sm:max-w-[27rem] sm:p-3 lg:mx-0 lg:max-w-[28rem] xl:max-w-[29.5rem]"
-            @pointerenter="handleCardPointerEnter"
-            @pointermove="handleCardPointerMove"
-            @pointerleave="handleCardPointerLeave"
-            @pointercancel="handleCardPointerLeave"
+            :style="portraitCardStyle"
+            class="relative z-10 w-full max-w-[13.5rem] rounded-sm border border-border bg-surface p-1.5 will-change-transform sm:max-w-[24rem] sm:p-2.5"
           >
             <div
-              class="hero-photo-card__ambient absolute inset-x-8 bottom-0 h-20 rounded-full bg-[radial-gradient(circle,rgba(216,243,220,0.42)_0%,rgba(239,243,251,0.34)_45%,rgba(45,106,79,0.16)_72%,transparent_100%)] blur-3xl sm:inset-x-10 sm:h-24"
-            />
-            <div class="hero-photo-card__cursor-glow absolute inset-0 rounded-[inherit]" />
-
-            <div
-              class="hero-photo-card__surface relative min-h-[16rem] flex-1 overflow-hidden rounded-[1.1rem] border border-[rgba(221,227,240,0.82)] bg-[#FFFFFF] sm:min-h-[18.5rem] lg:min-h-[20rem]"
+              class="relative flex aspect-[4/5] w-full flex-1 overflow-hidden rounded-sm border border-border bg-secondaryBg sm:aspect-auto sm:min-h-[26rem]"
             >
               <img
                 v-if="!hasPortraitError"
                 :src="siteConfig.portrait.src"
                 :alt="portraitAlt"
-                :style="portraitStyle"
-                class="hero-photo-card__media h-full w-full object-cover object-top"
+                class="h-full w-full object-cover object-top"
                 @error="hasPortraitError = true"
               />
 
+              <!-- Fallback Profile Box -->
               <div
                 v-else
-                class="flex h-full flex-col items-center justify-center bg-[radial-gradient(circle_at_top,rgba(216,243,220,0.18),transparent_44%)] px-6 text-center"
+                class="flex h-full w-full flex-col items-center justify-center bg-canvas px-6 text-center"
               >
                 <div
-                  class="glass-chip-strong flex h-24 w-24 items-center justify-center rounded-full text-2xl font-semibold tracking-[0.24em] text-textPrimary"
+                  class="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-surface text-lg font-semibold tracking-wider text-textPrimary sm:h-20 sm:w-20 sm:text-xl"
                 >
                   {{ fallbackInitials }}
                 </div>
-                <p class="mt-5 text-base font-medium text-textPrimary">
+                <p class="mt-3 text-sm font-semibold text-textPrimary">
                   {{ siteConfig.name }}
                 </p>
-                <p class="section-muted mt-2 max-w-xs text-sm leading-7">
+                <p class="mt-1 max-w-xs text-xs leading-6 text-textSecondary">
                   {{ siteConfig.role }}
                 </p>
               </div>
 
-              <div
-                class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(239,243,251,0.1)_60%,rgba(45,106,79,0.16))]"
-              />
-
-              <div
-                class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(180deg,transparent,rgba(239,243,251,0.18),rgba(108,99,255,0.2))]"
-              />
-
-              <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+              <!-- Focus Work Info Card Overlay (solid surface for crisp readability) -->
+              <div class="absolute bottom-0 left-0 right-0 hidden p-4 sm:block">
                 <div
-                  :style="focusCardStyle"
-                  class="hero-photo-card__focus glass glass-panel max-w-[17rem] rounded-card px-4 py-3 sm:max-w-[18rem]"
+                  class="max-w-[19rem] rounded-sm border border-border bg-surface p-3.5 shadow-sm"
                 >
-                  <p class="section-eyebrow text-xs uppercase tracking-[0.2em]">Fokus kerja</p>
-                  <p class="mt-2 text-sm leading-7 text-textPrimary">
-                    Menyusun insight yang jelas dan membangun aplikasi yang dapat langsung dipakai.
+                  <p class="text-xs font-medium text-accent">Fokus kerja</p>
+                  <p class="mt-1 text-xs leading-5 text-textSecondary">
+                    Analisis data yang akurat dan pengembangan aplikasi web untuk efisiensi
+                    operasional.
                   </p>
                 </div>
               </div>
@@ -434,87 +328,25 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.hero-photo-card {
-  transform-style: preserve-3d;
-  will-change: transform, box-shadow, filter;
-}
-
-.hero-name-animated {
-  background-image: linear-gradient(
-    110deg,
-    rgba(26, 26, 46, 0.98) 0%,
-    rgba(26, 26, 46, 0.98) 38%,
-    rgba(108, 99, 255, 0.88) 50%,
-    rgba(26, 26, 46, 0.98) 62%,
-    rgba(136, 150, 174, 0.92) 74%,
-    rgba(26, 26, 46, 0.98) 100%
-  );
-  background-size: 220% 100%;
-  background-position: 0% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: hero-name-sweep 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-}
-
-.hero-photo-card__surface {
-  transform: translateZ(0);
-  transform-style: preserve-3d;
-}
-
-.hero-photo-card__ambient {
-  opacity: 0.85;
-  transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 360ms ease;
-}
-
-.hero-photo-card__cursor-glow {
-  pointer-events: none;
-  background:
-    radial-gradient(
-      circle at var(--hero-card-glow-x, 50%) var(--hero-card-glow-y, 18%),
-      rgba(108, 99, 255, var(--hero-card-glow-opacity, 0.16)),
-      transparent 36%
-    ),
-    linear-gradient(180deg, rgba(239, 243, 251, 0.14), transparent 32%);
-  opacity: 0.9;
-}
-
-.hero-photo-card__media,
-.hero-photo-card__focus {
-  will-change: transform;
-}
-
-.hero-photo-card__focus {
-  box-shadow: 0 16px 36px rgba(26, 26, 46, 0.12);
-}
-
-.hero-photo-card:hover .hero-photo-card__ambient {
-  transform: scale(1.03);
-  opacity: 1;
-}
-
 .resume-menu {
   transform-origin: center bottom;
 }
 
 .resume-menu__option + .resume-menu__option {
-  margin-top: 0.25rem;
+  margin-top: 2px;
 }
 
 .resume-menu-enter-active,
 .resume-menu-leave-active {
   transition:
-    opacity 180ms ease,
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 150ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .resume-menu-enter-from,
 .resume-menu-leave-to {
   opacity: 0;
-  transform: translate3d(0, 0.5rem, 0) scale(0.98);
+  transform: translate3d(0, 4px, 0) scale(0.98);
 }
 
 .resume-menu-enter-to,
@@ -523,30 +355,7 @@ onBeforeUnmount(() => {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-@keyframes hero-name-sweep {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-name-animated {
-    animation: none;
-    background-position: 50% 50%;
-  }
-
-  .hero-photo-card,
-  .hero-photo-card__ambient,
-  .hero-photo-card__media,
-  .hero-photo-card__focus,
   .resume-menu-enter-active,
   .resume-menu-leave-active {
     transition: none !important;

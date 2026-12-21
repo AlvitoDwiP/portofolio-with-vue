@@ -1,0 +1,32 @@
+{
+  "hash": "34d03ad7",
+  "configHash": "91230ae5",
+  "lockfileHash": "11244a32",
+  "browserHash": "0cb012ea",
+  "optimized": {
+    "@vueuse/head": {
+      "src": "../../node_modules/@vueuse/head/dist/index.mjs",
+      "file": "@vueuse_head.js",
+      "fileHash": "ccfbf937",
+      "needsInterop": false
+    },
+    "@vueuse/motion": {
+      "src": "../../node_modules/@vueuse/motion/dist/index.mjs",
+      "file": "@vueuse_motion.js",
+      "fileHash": "a5c5517d",
+      "needsInterop": false
+    },
+    "vue": {
+      "src": "../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "4746eb7b",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "vue.runtime.esm-bundler-Cg9CpxwA": {
+      "file": "vue.runtime.esm-bundler-Cg9CpxwA.js",
+      "isDynamicEntry": false
+    }
+  }
+}

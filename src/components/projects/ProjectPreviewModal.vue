@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-vue-next'
 import { resolveProjectCardVariant } from '@/components/projects/projectCardVariants'
 import { useHorizontalSwipe } from '@/composables/useHorizontalSwipe'
@@ -16,6 +16,13 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const activeIndex = ref(0)
+const thumbnailRefs = ref([])
+
+const scrollActiveThumbnailIntoView = async (index, behavior = 'smooth') => {
+  await nextTick()
+  const el = thumbnailRefs.value[index]
+  el?.scrollIntoView({ behavior, inline: 'center', block: 'nearest' })
+}
 
 const cardVariant = computed(() => resolveProjectCardVariant(props.project))
 const primaryScreenshotMeta = computed(() => {
@@ -120,10 +127,15 @@ const { handleTouchStart, handleTouchMove, handleTouchEnd, handleTouchCancel } =
   }
 )
 
+watch(activeIndex, (index) => {
+  scrollActiveThumbnailIntoView(index)
+})
+
 watch(
   () => props.project,
   (project) => {
     activeIndex.value = 0
+    thumbnailRefs.value = []
 
     if (typeof document === 'undefined') {
       return
@@ -168,11 +180,11 @@ onBeforeUnmount(() => {
     <Transition name="project-preview">
       <div
         v-if="project"
-        class="project-preview fixed inset-0 z-[95] box-border flex min-h-[100dvh] items-center justify-center bg-[rgba(244,246,251,0.84)] p-3 backdrop-blur-md sm:p-4"
+        class="project-preview fixed inset-0 z-[95] box-border flex min-h-[100dvh] items-center justify-center bg-textPrimary/35 p-3 backdrop-blur-sm sm:p-4"
         @click.self="closeModal"
       >
         <div
-          class="project-preview__panel section-panel relative box-border min-w-0 max-w-full overflow-y-auto overflow-x-hidden rounded-[24px] border border-[rgba(221,227,240,0.88)] bg-white p-5 shadow-[0_28px_80px_rgba(26,26,46,0.12)] sm:rounded-[32px] sm:p-6 lg:p-8"
+          class="project-preview__panel relative box-border min-w-0 max-w-full overflow-y-auto overflow-x-hidden rounded-md border border-border bg-surface p-5 sm:p-6 lg:p-8"
           style="width: min(1120px, calc(100vw - 32px)); max-height: calc(100dvh - 32px)"
           role="dialog"
           aria-modal="true"
@@ -180,17 +192,19 @@ onBeforeUnmount(() => {
         >
           <button
             type="button"
-            class="glass-chip-strong absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full text-textSecondary transition-colors duration-200 hover:text-textPrimary"
-            aria-label="Tutup project preview"
+            class="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border bg-canvas text-textSecondary transition-colors duration-200 hover:border-accent hover:text-textPrimary"
+            aria-label="Tutup preview proyek"
             @click="closeModal"
           >
-            <X class="h-4 w-4" />
+            <X class="h-4 w-4" :stroke-width="1.5" />
           </button>
 
-          <div class="grid min-w-0 max-w-full grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.95fr)] lg:gap-8">
+          <div
+            class="grid min-w-0 max-w-full grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.95fr)] lg:gap-8"
+          >
             <div class="min-w-0 max-w-full space-y-4">
               <div
-                class="swipe-surface relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-[rgba(221,227,240,0.88)] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(239,243,251,0.94))]"
+                class="swipe-surface relative w-full min-w-0 max-w-full overflow-hidden rounded-sm border border-border bg-canvas"
                 tabindex="0"
                 @keydown.left.prevent="showPrevious"
                 @keydown.right.prevent="showNext"
@@ -219,7 +233,7 @@ onBeforeUnmount(() => {
                   aria-label="Gambar sebelumnya"
                   @click="showPrevious"
                 >
-                  <ChevronLeft class="h-4 w-4" />
+                  <ChevronLeft class="h-4 w-4" :stroke-width="1.5" />
                 </button>
 
                 <button
@@ -229,7 +243,7 @@ onBeforeUnmount(() => {
                   aria-label="Gambar berikutnya"
                   @click="showNext"
                 >
-                  <ChevronRight class="h-4 w-4" />
+                  <ChevronRight class="h-4 w-4" :stroke-width="1.5" />
                 </button>
 
                 <div
@@ -237,17 +251,13 @@ onBeforeUnmount(() => {
                   class="pointer-events-none absolute inset-x-0 bottom-3 z-[2] flex justify-center"
                 >
                   <span
-                    class="inline-flex items-center rounded-full border border-[rgba(221,227,240,0.86)] bg-[rgba(255,255,255,0.86)] px-3 py-1 text-[0.68rem] font-medium text-textSecondary backdrop-blur-md"
+                    class="inline-flex items-center rounded-sm border border-border bg-surface/95 px-2.5 py-1 text-xs font-medium text-textSecondary tabular-nums"
                   >
                     {{ String(activeIndex + 1).padStart(2, '0') }}/{{
                       String(previewImages.length).padStart(2, '0')
                     }}
                   </span>
                 </div>
-
-                <div
-                  class="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(108,99,255,0.14))]"
-                />
               </div>
 
               <div
@@ -257,18 +267,21 @@ onBeforeUnmount(() => {
                 <button
                   v-for="(item, index) in previewImages"
                   :key="`${item.src}-${index}`"
+                  :ref="
+                    (el) => {
+                      if (el) thumbnailRefs[index] = el
+                    }
+                  "
                   type="button"
-                  class="project-preview-thumbnail box-border w-32 shrink-0 snap-start overflow-hidden rounded-xl border transition-[transform,border-color,box-shadow] duration-200 hover:scale-[1.02] sm:w-40 lg:w-44"
+                  class="project-preview-thumbnail box-border w-32 shrink-0 snap-start overflow-hidden rounded-sm border transition-colors duration-200 sm:w-40 lg:w-44"
                   :class="
                     index === activeIndex
-                      ? 'border-[rgba(108,99,255,0.24)] bg-[rgba(216,243,220,0.72)] shadow-[0_14px_34px_rgba(26,26,46,0.1)]'
-                      : 'border-[rgba(221,227,240,0.86)] bg-[rgba(255,255,255,0.86)]'
+                      ? 'border-accent bg-secondaryBg'
+                      : 'border-border bg-surface hover:border-textMuted'
                   "
                   @click="setActiveIndex(index)"
                 >
-                  <div
-                    class="flex aspect-[4/3] items-center justify-center bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(239,243,251,0.94))] p-2"
-                  >
+                  <div class="flex aspect-[4/3] items-center justify-center bg-canvas p-2">
                     <img
                       :src="item.src"
                       :alt="item.alt || project.title"
@@ -282,7 +295,7 @@ onBeforeUnmount(() => {
                     <p
                       class="project-preview__thumb-copy mt-1 text-xs leading-5 text-textSecondary"
                     >
-                      {{ item.description || 'Preview tampilan project.' }}
+                      {{ item.description || 'Preview tampilan proyek.' }}
                     </p>
                   </div>
                 </button>
@@ -292,16 +305,15 @@ onBeforeUnmount(() => {
             <div class="min-w-0 max-w-full">
               <div class="space-y-5 sm:space-y-6">
                 <span
-                  :class="[
-                    'inline-flex w-fit items-center rounded-full border px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.22em]',
-                    cardVariant.badgeClass,
-                  ]"
+                  class="inline-flex w-fit items-center rounded-sm border border-border bg-secondaryBg px-2.5 py-1 text-xs font-medium text-accent"
                 >
-                  {{ cardVariant.label }}
+                  {{ project.category || cardVariant.label }}
                 </span>
 
                 <div class="min-w-0 max-w-full space-y-3">
-                  <h3 class="font-display text-2xl leading-tight text-textPrimary break-words sm:text-3xl lg:text-4xl">
+                  <h3
+                    class="font-display text-2xl font-semibold leading-tight text-textPrimary break-words sm:text-3xl"
+                  >
                     {{ project.title }}
                   </h3>
                   <p
@@ -312,11 +324,8 @@ onBeforeUnmount(() => {
                   </p>
                 </div>
 
-                <div class="mt-5 space-y-2.5 border-t border-[rgba(221,227,240,0.82)] py-5">
-                  <p
-                    v-if="activeImageTitle"
-                    class="text-[0.82rem] font-semibold tracking-[-0.01em] text-textPrimary sm:text-[0.9rem]"
-                  >
+                <div class="mt-5 space-y-2 border-t border-border py-5">
+                  <p v-if="activeImageTitle" class="text-sm font-semibold text-textPrimary">
                     {{ activeImageTitle }}
                   </p>
                   <p
@@ -327,43 +336,36 @@ onBeforeUnmount(() => {
                   </p>
                 </div>
 
-                <div
-                  v-if="projectTools.length"
-                  class="space-y-3 border-t border-[rgba(221,227,240,0.82)] py-5"
-                >
-                  <p class="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-textMuted">
-                    Tools
-                  </p>
+                <div v-if="projectTools.length" class="space-y-3 border-t border-border py-5">
+                  <p class="text-xs font-medium text-textMuted">Teknologi &amp; tools</p>
 
                   <div class="flex flex-wrap gap-2">
                     <span
                       v-for="tool in projectTools"
                       :key="tool"
-                      class="inline-flex items-center rounded-full border border-[rgba(45,106,79,0.16)] bg-[rgba(216,243,220,0.82)] px-3 py-1.5 text-[0.72rem] font-medium leading-none text-textPrimary shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-sm"
+                      class="inline-flex items-center rounded-sm border border-border bg-canvas px-2.5 py-1 text-xs font-medium text-textPrimary"
                     >
                       {{ tool }}
                     </span>
                   </div>
                 </div>
 
-                <div
-                  class="flex flex-col gap-3 border-t border-[rgba(221,227,240,0.82)] pt-5 sm:flex-row"
-                >
+                <div class="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row">
                   <RouterLink
                     :to="{ name: 'project-detail', params: { slug: project.slug } }"
-                    class="inline-flex w-full items-center justify-center rounded-xl border border-[rgba(221,227,240,0.86)] bg-[rgba(255,255,255,0.92)] px-4 py-3 text-sm font-medium text-textPrimary transition-[transform,border-color,background-color,color] duration-200 hover:-translate-y-0.5 hover:border-[rgba(108,99,255,0.2)] hover:bg-[rgba(216,243,220,0.52)] sm:w-auto"
+                    class="section-button-primary inline-flex w-full items-center justify-center rounded-sm px-4 py-2.5 text-sm font-medium sm:w-auto"
                     @click="closeModal"
                   >
-                    <span>Lihat Selengkapnya</span>
-                    <ArrowRight class="ml-2 h-4 w-4" />
+                    <span>Lihat studi kasus</span>
+                    <ArrowRight class="ml-2 h-4 w-4" :stroke-width="1.5" />
                   </RouterLink>
 
                   <button
                     type="button"
-                    class="inline-flex w-full items-center justify-center rounded-xl border border-[rgba(221,227,240,0.86)] px-4 py-3 text-sm font-medium text-textSecondary transition-[transform,border-color,color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[rgba(108,99,255,0.2)] hover:bg-[rgba(239,243,251,0.88)] hover:text-textPrimary sm:w-auto"
+                    class="section-button-secondary inline-flex w-full items-center justify-center rounded-sm px-4 py-2.5 text-sm font-medium sm:w-auto"
                     @click="closeModal"
                   >
-                    Tutup Project
+                    Tutup
                   </button>
                 </div>
               </div>
@@ -450,25 +452,24 @@ onBeforeUnmount(() => {
 
 .preview-nav-button {
   display: inline-flex;
-  height: 2.5rem;
-  width: 2.5rem;
+  height: 2.25rem;
+  width: 2.25rem;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
-  border: 1px solid rgba(221, 227, 240, 0.18);
-  background: rgba(239, 243, 251, 0.96);
-  color: #3e342b;
-  backdrop-filter: blur(12px);
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
   transition:
-    transform 180ms ease,
     background-color 180ms ease,
-    border-color 180ms ease;
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 .preview-nav-button:hover {
-  transform: translateY(-50%) scale(1.04);
-  background: rgba(244, 246, 251, 0.98);
-  border-color: rgba(221, 227, 240, 0.24);
+  background: var(--color-bg-secondary);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .preview-image-enter-active,

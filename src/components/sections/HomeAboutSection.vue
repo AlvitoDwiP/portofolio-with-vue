@@ -1,429 +1,250 @@
 <script setup>
-import BaseContainer from '@/components/ui/BaseContainer.vue'
-import SectionHeader from '@/components/ui/SectionHeader.vue'
-import {
-  Atom,
-  Binary,
-  Blocks,
-  BrainCircuit,
-  Braces,
-  ChartBarBig,
-  ChartColumnBig,
-  ChartNoAxesColumn,
-  CloudCog,
-  CodeXml,
-  Component,
-  Database,
-  Figma,
-  FileCode,
-  FileSpreadsheet,
-  FolderCode,
-  GitBranch,
-  Github,
-  Kanban,
-  LayoutDashboard,
-  MessagesSquare,
-  MonitorSmartphone,
-  NotebookPen,
-  Paintbrush,
-  Palette,
-  Presentation,
-  Rows3,
-  ServerCog,
-  Sparkles,
-  SquareCode,
-  TableProperties,
-  Workflow,
-} from 'lucide-vue-next'
+import { ref } from 'vue'
+import { ArrowRight } from 'lucide-vue-next'
+import EducationCard from '@/components/EducationCard.vue'
+import BaseContainer from '@/components/BaseContainer.vue'
+import { siteConfig } from '@/data/site'
+import pythonLogo from '@/assets/images/tool-logos/python2.ico'
+import pandasLogo from '@/assets/images/tool-logos/pandas.svg'
+import numpyLogo from '@/assets/images/tool-logos/numpy.svg'
+import powerbiLogo from '@/assets/images/tool-logos/powerbi.webp'
+import tableauLogo from '@/assets/images/tool-logos/tableau.ico'
+import mysqlLogo from '@/assets/images/tool-logos/mysql2.ico'
+import excelLogo from '@/assets/images/tool-logos/excel.webp'
+import lookerStudioLogo from '@/assets/images/tool-logos/lookerstudio.ico'
+import colabLogo from '@/assets/images/tool-logos/googlecolab2.webp'
+import vueLogo from '@/assets/images/tool-logos/vue.svg'
+import reactLogo from '@/assets/images/tool-logos/react.svg'
+import nextjsLogo from '@/assets/images/tool-logos/nextjs.webp'
+import laravelLogo from '@/assets/images/tool-logos/laravel.svg'
+import nestjsLogo from '@/assets/images/tool-logos/nestjs.webp'
+import fastapiLogo from '@/assets/images/tool-logos/fastapi.webp'
+import nodejsLogo from '@/assets/images/tool-logos/nodejs.svg'
+import tailwindLogo from '@/assets/images/tool-logos/tailwind.svg'
+import postgresqlLogo from '@/assets/images/tool-logos/postgresql.webp'
+import javascriptLogo from '@/assets/images/tool-logos/javascript2.webp'
+import typescriptLogo from '@/assets/images/tool-logos/typescript.webp'
+import gitLogo from '@/assets/images/tool-logos/git.svg'
 
-const toolLogoAssets = import.meta.glob('../../assets/images/tool-logos/*', {
-  eager: true,
-  import: 'default',
-})
+const activeExpertiseTab = ref('01')
 
-const getLogo = (fileName) => toolLogoAssets[`../../assets/images/tool-logos/${fileName}`]
-
-const createTool = (name, type, icon, options = {}) => ({ name, type, icon, ...options })
-
-const toolGroups = [
+const expertiseGroups = [
   {
-    title: 'Data & Analytics',
-    direction: 'left',
-    duration: '32s',
-    tools: [
-      createTool('Python', 'Language', SquareCode, { logo: getLogo('python2.ico') }),
-      createTool('Pandas', 'Library', TableProperties, { logo: getLogo('pandas.svg') }),
-      createTool('NumPy', 'Library', Binary, { logo: getLogo('numpy.svg') }),
-      createTool('Scikit-learn', 'Library', BrainCircuit, { logo: getLogo('scikit.svg') }),
-      createTool('Google Colab', 'Tool', NotebookPen, { logo: getLogo('googlecolab2.png') }),
-      createTool('Looker Studio', 'Visualization', ChartColumnBig, {
-        logo: getLogo('lookerstudio.ico'),
-      }),
-      createTool('Tableau', 'Visualization', ChartBarBig, { logo: getLogo('tableau.ico') }),
-      createTool('Power BI', 'Visualization', ChartNoAxesColumn, { logo: getLogo('powerbi.png') }),
+    index: '01',
+    title: 'Data analyst',
+    summary:
+      'Pengolahan data harian, otomasi alur ekstraksi, pemeriksaan kualitas dan rekonsiliasi lintas sumber, serta pembuatan dashboard yang mudah dibaca.',
+    capabilities: [
+      'Data cleaning & rekonsiliasi',
+      'Otomasi alur pengolahan data',
+      'Audit kualitas & query SQL',
+      'Visualisasi & dashboarding',
+    ],
+    toolGroups: [
+      {
+        label: 'Tools utama',
+        items: [
+          { name: 'Python', src: pythonLogo },
+          { name: 'Pandas', src: pandasLogo },
+          { name: 'NumPy', src: numpyLogo },
+          { name: 'Power BI', src: powerbiLogo },
+          { name: 'Tableau', src: tableauLogo },
+          { name: 'MySQL', src: mysqlLogo },
+          { name: 'Excel', src: excelLogo },
+          { name: 'Looker Studio', src: lookerStudioLogo },
+          { name: 'Colab', src: colabLogo },
+        ],
+      },
     ],
   },
   {
-    title: 'Fullstack & Mobile',
-    direction: 'right',
-    duration: '40s',
-    tools: [
-      createTool('HTML', 'Language', CodeXml, { logo: getLogo('html.svg') }),
-      createTool('CSS', 'Language', Paintbrush, { logo: getLogo('css.svg') }),
-      createTool('JavaScript', 'Language', Braces, { logo: getLogo('javascript2.png') }),
-      createTool('TypeScript', 'Language', FileCode, { logo: getLogo('typescript.png') }),
-      createTool('PHP', 'Language', FileCode, { logo: getLogo('php.svg') }),
-      createTool('Kotlin', 'Language', Binary, { logo: getLogo('kotlin2.svg') }),
-      createTool('Dart', 'Language', Binary, { logo: getLogo('dart2.png') }),
-      createTool('React JS', 'Framework', Atom, { logo: getLogo('react.svg') }),
-      createTool('Vue.js', 'Framework', Component, { logo: getLogo('vue.svg') }),
-      createTool('Tailwind CSS', 'Framework', Rows3, { logo: getLogo('tailwind2.ico') }),
-      createTool('Bootstrap', 'Framework', LayoutDashboard, { logo: getLogo('bootstrap.png') }),
-      createTool('Express.js', 'Framework', Workflow, { logo: getLogo('express.png') }),
-      createTool('Laravel', 'Framework', Blocks, { logo: getLogo('laravel.svg') }),
-      createTool('Flutter', 'Framework', MonitorSmartphone, { logo: getLogo('flutter2.png') }),
-      createTool('Node.js', 'Runtime', ServerCog, { logo: getLogo('nodejs.svg') }),
-      createTool('Vite', 'Tool', Sparkles, { logo: getLogo('vite.svg') }),
-      createTool('Firebase', 'Tool', CloudCog, { logo: getLogo('firebase.ico') }),
-      createTool('Android Studio', 'Tool', MonitorSmartphone, {
-        logo: getLogo('androidstudio2.svg'),
-      }),
-      createTool('Visual Studio Code', 'Tool', FolderCode, { logo: getLogo('vscode.ico') }),
-      createTool('MySQL', 'Database', Database, { logo: getLogo('mysql2.ico') }),
-      createTool('PostgreSQL', 'Database', Database, { logo: getLogo('postgresql.png') }),
-      createTool('GitHub', 'Version Control', Github, {
-        logo: getLogo('github.svg'),
-        logoClass: 'brightness-0 invert',
-      }),
+    index: '02',
+    title: 'Fullstack developer',
+    summary:
+      'Pengembangan aplikasi web operasional multi-peran, portal data, REST API, serta sistem pemantauan dan pelaporan otomatis dalam berbagai format.',
+    capabilities: [
+      'Aplikasi web & alur multi-peran',
+      'REST API & backend logic',
+      'Database relasional & kontrol akses',
+      'Pemantauan & ekspor laporan',
     ],
-  },
-  {
-    title: 'Workflow & Product Tools',
-    direction: 'left',
-    duration: '34s',
-    tools: [
-      createTool('Figma', 'Tool', Figma, { logo: getLogo('figma.svg') }),
-      createTool('Canva', 'Tool', Palette, { logo: getLogo('canva.ico') }),
-      createTool('Microsoft Excel', 'Tool', FileSpreadsheet, { logo: getLogo('excel.png') }),
-      createTool('Microsoft PowerPoint', 'Tool', Presentation, {
-        logo: getLogo('powerpoint2.png'),
-      }),
-      createTool('Git', 'Version Control', GitBranch, { logo: getLogo('git.svg') }),
-      createTool('Agile (Scrum)', 'Method', Kanban, { logo: getLogo('scrum.png') }),
-      createTool('Slack', 'Tool', MessagesSquare, { logo: getLogo('slack.png') }),
+    toolGroups: [
+      {
+        label: 'Framework & library',
+        items: [
+          { name: 'Vue.js', src: vueLogo },
+          { name: 'React', src: reactLogo },
+          { name: 'Next.js', src: nextjsLogo },
+          { name: 'Laravel', src: laravelLogo },
+          { name: 'NestJS', src: nestjsLogo },
+          { name: 'FastAPI', src: fastapiLogo },
+          { name: 'Tailwind CSS', src: tailwindLogo },
+        ],
+      },
+      {
+        label: 'Bahasa & lainnya',
+        items: [
+          { name: 'JavaScript', src: javascriptLogo },
+          { name: 'TypeScript', src: typescriptLogo },
+          { name: 'Python', src: pythonLogo },
+          { name: 'Node.js', src: nodejsLogo },
+          { name: 'PostgreSQL', src: postgresqlLogo },
+          { name: 'Git', src: gitLogo },
+        ],
+      },
     ],
   },
 ]
-
-const marqueeRows = toolGroups
-const tools = toolGroups.flatMap((group) => group.tools)
 </script>
 
 <template>
   <section
     id="tentang-saya"
-    class="section-theme section-theme-about scroll-mt-24 pb-20 pt-20 sm:pb-24 sm:pt-24 lg:pb-28 lg:pt-28"
+    class="relative overflow-hidden bg-canvas py-12 md:py-16 lg:py-24 scroll-mt-24"
   >
-    <div
-      class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgba(108,99,255,0.12),rgba(108,99,255,0.06)_48%,rgba(108,99,255,0))] sm:h-40"
-    />
-    <div
-      class="pointer-events-none absolute inset-x-0 top-12 h-40 bg-[radial-gradient(circle_at_top,rgba(216,243,220,0.18),transparent_68%)] sm:top-16 sm:h-48"
-    />
+    <BaseContainer class="[--container-width:80rem]">
+      <div class="border-t border-border pt-10 md:pt-14">
+        <!-- Part 1: Tentang Saya + Pendidikan (left column pinned on desktop) -->
+        <div class="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:items-start lg:gap-x-12">
+          <div class="space-y-5 lg:sticky lg:top-28 lg:col-span-5">
+            <h2
+              class="font-display text-3xl font-semibold tracking-tight text-textPrimary sm:text-4xl lg:text-5xl"
+            >
+              Tentang saya
+            </h2>
+            <p
+              class="border-b border-border pb-5 font-display text-lg font-medium leading-relaxed text-textPrimary sm:text-xl lg:text-2xl"
+            >
+              {{ siteConfig.headline }}
+            </p>
 
-    <BaseContainer
-      v-motion
-      class="pt-4 sm:pt-6"
-      :initial="{ opacity: 0, y: 14 }"
-      :visible-once="{ opacity: 1, y: 0, transition: { duration: 360 } }"
-    >
-      <div class="space-y-10 lg:space-y-12">
-        <div class="max-w-4xl space-y-6 px-1 py-1 sm:px-0 sm:py-0">
-          <SectionHeader
-            eyebrow="who am i?"
-            title="Tentang Saya."
-            class="mx-auto max-w-3xl text-center"
-          />
+            <div class="hidden flex-wrap gap-2 pt-1 lg:flex">
+              <a
+                href="#proyek"
+                class="section-button-secondary inline-flex items-center gap-1.5 rounded-sm bg-surface px-3 py-1.5 text-xs font-medium"
+              >
+                <span>Lihat proyek</span>
+                <ArrowRight class="h-3.5 w-3.5 text-accent" :stroke-width="1.5" />
+              </a>
+              <a
+                href="#pengalaman"
+                class="section-button-secondary inline-flex items-center gap-1.5 rounded-sm bg-surface px-3 py-1.5 text-xs font-medium"
+              >
+                <span>Riwayat pengalaman</span>
+                <ArrowRight class="h-3.5 w-3.5 text-accent" :stroke-width="1.5" />
+              </a>
+              <a
+                href="#kontak"
+                class="section-button-secondary inline-flex items-center gap-1.5 rounded-sm bg-surface px-3 py-1.5 text-xs font-medium"
+              >
+                <span>Hubungi saya</span>
+                <ArrowRight class="h-3.5 w-3.5 text-accent" :stroke-width="1.5" />
+              </a>
+            </div>
+          </div>
 
-          <p class="section-muted text-justify text-sm leading-8 sm:text-base">
-            Saya lulusan Teknologi Informasi dari Universitas Jember dengan IPK 3.76/4.00. Minat saya
-            terbagi cukup merata antara data analyst dan fullstack engineering karena bagi saya
-            keduanya saling melengkapi. Sebuah analisis tidak akan memberi dampak optimal jika tidak
-            dapat diakses oleh orang lain, demikian pula sebuah aplikasi tidak akan memiliki nilai
-            yang kuat tanpa data yang bermakna sebagai pendukung.
-          </p>
+          <div class="space-y-5 lg:col-span-7 lg:pt-8">
+            <p class="max-w-[65ch] text-sm leading-7 text-textSecondary sm:text-base">
+              Saya lulusan Teknologi Informasi Universitas Jember (IPK 3.76/4.00) dengan fokus pada
+              data analytics dan fullstack web development. Sebelum menulis query atau kode, saya
+              terbiasa memetakan alur bisnis dan masalah yang ingin dijawab, lalu menyajikannya
+              lewat laporan, dashboard, atau aplikasi web agar mudah dipakai tim.
+            </p>
+            <p class="max-w-[65ch] text-sm leading-7 text-textSecondary sm:text-base">
+              Pengalaman sebagai Asisten Dosen GIS, Asisten Lab Smart Agriculture, serta magang di
+              Perum Perhutani melatih saya melakukan data cleaning di lapangan dan menjelaskan
+              konsep teknis secara ringkas kepada rekan kerja lintas divisi.
+            </p>
 
-          <p class="section-muted text-justify text-sm leading-8 sm:text-base">
-            Saya terbiasa mulai dari memahami masalah dulu sebelum menyentuh data atau kode. Dari sisi
-            analytics saya senang mengolah raw data sampai menjadi sesuatu yang bisa dijadikan dasar
-            keputusan. Dari sisi fullstack dev, saya membangun web app yang membuat data tersebut bisa
-            dilihat dan digunakan oleh orang yang membutuhkannya.
-          </p>
-
-          <p class="section-muted text-justify text-sm leading-8 sm:text-base">
-            Selama kuliah saya cukup aktif terlibat langsung di luar kelas. Saya pernah menjadi
-            Asisten Dosen di Laboratorium GIS dan Asisten Laboratorium Smart Agriculture, di mana saya
-            membantu sesi praktikum serta membimbing mahasiswa dalam memahami konsep teknis mulai dari
-            sistem operasi sampai penerapan IoT. Pengalaman itu mengajarkan saya untuk menjelaskan hal
-            teknis dengan cara yang mudah dipahami.
-          </p>
-
-          <p class="section-muted text-justify text-sm leading-8 sm:text-base">
-            Pengalaman magang dan berbagai project juga membuat saya belajar bahwa solusi yang baik
-            bukan hanya yang kuat secara teknis, tetapi juga yang benar-benar bisa dipakai. Sampai
-            sekarang saya terus berlatih dengan mengerjakan real dataset dan membangun project yang
-            menghubungkan data analytics dengan sistem yang berjalan.
-          </p>
+            <!-- Merged Education Card -->
+            <div class="pt-2">
+              <EducationCard />
+            </div>
+          </div>
         </div>
 
+        <!-- Divider -->
+        <div class="my-10 border-t border-border md:my-14"></div>
+
+        <!-- Part 2: Keahlian & Stack (Tabbed on mobile, 2-column on desktop) -->
+        <div class="mb-5 md:mb-8">
+          <h3
+            class="font-display text-2xl font-semibold tracking-tight text-textPrimary sm:text-3xl"
+          >
+            Keahlian &amp; stack
+          </h3>
+        </div>
+
+        <!-- Mobile tab switcher -->
         <div
-          class="glass glass-panel relative overflow-hidden rounded-[28px] border border-[rgba(221,227,240,0.88)] bg-[rgba(255,255,255,0.98)] px-4 py-5 shadow-[0_20px_60px_rgba(26,26,46,0.08)] sm:px-6 sm:py-6 lg:px-7 lg:py-7"
+          class="mb-5 grid grid-cols-2 gap-2 rounded-sm border border-border bg-secondaryBg p-1 md:hidden"
         >
-          <div
-            class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(216,243,220,0.16),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(239,243,251,0.14),transparent_28%)]"
-          />
+          <button
+            v-for="group in expertiseGroups"
+            :key="group.index"
+            type="button"
+            class="min-h-[40px] rounded-sm px-3 text-xs font-medium transition-colors duration-200"
+            :class="
+              activeExpertiseTab === group.index
+                ? 'bg-surface text-textPrimary'
+                : 'text-textSecondary hover:text-textPrimary'
+            "
+            @click="activeExpertiseTab = group.index"
+          >
+            {{ group.title }}
+          </button>
+        </div>
 
-          <div class="relative">
-            <div class="max-w-xl space-y-2">
-              <h3 class="text-lg font-semibold tracking-[-0.03em] text-textPrimary sm:text-xl">
-                Tools dan Teknologi
-              </h3>
-              <p class="section-muted text-sm leading-7">
-                Tools yang paling sering saya gunakan saat mengolah data, membangun aplikasi, dan
-                menyiapkan output kerja.
-              </p>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-10">
+          <article
+            v-for="group in expertiseGroups"
+            :key="group.index"
+            class="flex flex-col rounded-sm border border-border bg-surface p-5 sm:p-7"
+            :class="activeExpertiseTab === group.index ? 'flex' : 'hidden md:flex'"
+          >
+            <div class="flex items-baseline gap-2.5 border-b border-border pb-3.5">
+              <span class="text-xs font-medium text-accent tabular-nums">{{ group.index }}</span>
+              <h4 class="font-display text-xl font-semibold text-textPrimary">
+                {{ group.title }}
+              </h4>
             </div>
 
-            <div class="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4 md:grid-cols-3 lg:hidden">
-              <article
-                v-for="tool in tools"
-                :key="tool.name"
-                class="glass glass-panel glass-hover group relative flex min-h-[5.75rem] items-start gap-3 overflow-hidden rounded-[18px] border-[rgba(221,227,240,0.88)] bg-[rgba(255,255,255,0.98)] px-3.5 py-3.5 hover:border-[rgba(108,99,255,0.24)] hover:bg-[rgba(239,243,251,0.98)]"
-              >
-                <div
-                  class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[radial-gradient(circle_at_top_left,rgba(216,243,220,0.14),transparent_72%)] opacity-80"
-                />
+            <p class="mt-3.5 text-sm leading-6 text-textSecondary">
+              {{ group.summary }}
+            </p>
 
-                <div
-                  class="glass-chip relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-[rgb(var(--section-accent-rgb)_/_0.94)] transition-colors duration-200 group-hover:bg-[rgba(216,243,220,0.72)]"
-                >
-                  <img
-                    v-if="tool.logo"
-                    :src="tool.logo"
-                    :alt="`${tool.name} logo`"
-                    :class="['h-5 w-5 object-contain', tool.logoClass]"
-                    decoding="async"
-                    loading="lazy"
-                    draggable="false"
-                  />
-                  <component :is="tool.icon" v-else :size="18" :stroke-width="1.9" />
-                </div>
+            <ul class="mt-4 grid grid-cols-1 gap-1.5 text-sm text-textPrimary sm:grid-cols-2">
+              <li v-for="item in group.capabilities" :key="item" class="flex items-center gap-2">
+                <span class="h-1 w-1 shrink-0 rounded-full bg-accent"></span>
+                <span>{{ item }}</span>
+              </li>
+            </ul>
 
-                <div class="relative min-w-0 space-y-1">
-                  <h4
-                    class="truncate text-sm font-semibold leading-snug tracking-[-0.02em] text-textPrimary"
+            <div class="mt-5 space-y-4 border-t border-border pt-4">
+              <div v-for="toolGroup in group.toolGroups" :key="toolGroup.label">
+                <p class="mb-2 text-xs font-medium text-textMuted">{{ toolGroup.label }}</p>
+                <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                  <span
+                    v-for="tool in toolGroup.items"
+                    :key="tool.name"
+                    class="inline-flex items-center gap-1.5 rounded-sm border border-border bg-canvas px-2.5 py-1 text-xs font-medium text-textPrimary"
                   >
-                    {{ tool.name }}
-                  </h4>
-                  <p class="text-[10px] font-medium uppercase tracking-[0.16em] text-textMuted">
-                    {{ tool.type }}
-                  </p>
-                </div>
-              </article>
-            </div>
-
-            <div class="about-tools-marquee mt-6 hidden space-y-3 lg:block">
-              <div
-                v-for="(row, rowIndex) in marqueeRows"
-                :key="`marquee-row-${rowIndex}`"
-                class="space-y-2.5"
-              >
-                <p
-                  class="section-eyebrow px-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em]"
-                >
-                  {{ row.title }}
-                </p>
-
-                <div class="about-tools-marquee-row">
-                  <div
-                    class="about-tools-marquee-track"
-                    :class="
-                      row.direction === 'right'
-                        ? 'about-tools-marquee-track-right'
-                        : 'about-tools-marquee-track-left'
-                    "
-                    :style="{ '--marquee-duration': row.duration }"
-                  >
-                    <div class="about-tools-marquee-group">
-                      <article
-                        v-for="tool in row.tools"
-                        :key="`${rowIndex}-${tool.name}`"
-                        class="glass glass-panel glass-hover about-tool-card group relative flex h-[5.75rem] w-[13.5rem] items-start gap-3 overflow-hidden rounded-[18px] border-[rgba(221,227,240,0.88)] bg-[rgba(255,255,255,0.98)] px-3.5 py-3.5 hover:border-[rgba(108,99,255,0.24)] hover:bg-[rgba(239,243,251,0.98)] xl:w-[14.25rem]"
-                      >
-                        <div
-                          class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[radial-gradient(circle_at_top_left,rgba(216,243,220,0.14),transparent_72%)] opacity-80"
-                        />
-                        <div
-                          class="glass-chip relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-[rgb(var(--section-accent-rgb)_/_0.94)] transition-colors duration-200 group-hover:bg-[rgba(216,243,220,0.72)]"
-                        >
-                          <img
-                            v-if="tool.logo"
-                            :src="tool.logo"
-                            :alt="`${tool.name} logo`"
-                            :class="['h-5 w-5 object-contain', tool.logoClass]"
-                            decoding="async"
-                            loading="lazy"
-                            draggable="false"
-                          />
-                          <component :is="tool.icon" v-else :size="18" :stroke-width="1.9" />
-                        </div>
-
-                        <div class="relative min-w-0 space-y-1">
-                          <h4
-                            class="truncate text-sm font-semibold leading-snug tracking-[-0.02em] text-textPrimary"
-                          >
-                            {{ tool.name }}
-                          </h4>
-                          <p
-                            class="text-[10px] font-medium uppercase tracking-[0.16em] text-textMuted"
-                          >
-                            {{ tool.type }}
-                          </p>
-                        </div>
-                      </article>
-                    </div>
-
-                    <div class="about-tools-marquee-group marquee-duplicate" aria-hidden="true">
-                      <article
-                        v-for="tool in row.tools"
-                        :key="`${rowIndex}-${tool.name}-clone`"
-                        class="glass glass-panel about-tool-card relative flex h-[5.75rem] w-[13.5rem] items-start gap-3 overflow-hidden rounded-[18px] border-[rgba(221,227,240,0.88)] bg-[rgba(255,255,255,0.98)] px-3.5 py-3.5 xl:w-[14.25rem]"
-                      >
-                        <div
-                          class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[radial-gradient(circle_at_top_left,rgba(216,243,220,0.14),transparent_72%)] opacity-80"
-                        />
-                        <div
-                          class="glass-chip relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-[rgb(var(--section-accent-rgb)_/_0.94)]"
-                        >
-                          <img
-                            v-if="tool.logo"
-                            :src="tool.logo"
-                            :alt="`${tool.name} logo`"
-                            :class="['h-5 w-5 object-contain', tool.logoClass]"
-                            decoding="async"
-                            loading="lazy"
-                            draggable="false"
-                          />
-                          <component :is="tool.icon" v-else :size="18" :stroke-width="1.9" />
-                        </div>
-
-                        <div class="relative min-w-0 space-y-1">
-                          <h4
-                            class="truncate text-sm font-semibold leading-snug tracking-[-0.02em] text-textPrimary"
-                          >
-                            {{ tool.name }}
-                          </h4>
-                          <p
-                            class="text-[10px] font-medium uppercase tracking-[0.16em] text-textMuted"
-                          >
-                            {{ tool.type }}
-                          </p>
-                        </div>
-                      </article>
-                    </div>
-                  </div>
+                    <img
+                      v-if="tool.src"
+                      :src="tool.src"
+                      :alt="tool.name"
+                      class="h-3.5 w-3.5 shrink-0 object-contain"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>{{ tool.name }}</span>
+                  </span>
                 </div>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </BaseContainer>
   </section>
 </template>
-
-<style scoped>
-.about-tools-marquee {
-  position: relative;
-}
-
-.about-tools-marquee-row {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
-}
-
-.about-tools-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-.about-tools-marquee-track-left {
-  animation: about-tools-marquee-left var(--marquee-duration, 36s) linear infinite;
-}
-
-.about-tools-marquee-track-right {
-  animation: about-tools-marquee-right var(--marquee-duration, 36s) linear infinite;
-}
-
-.about-tools-marquee-row:hover .about-tools-marquee-track {
-  animation-play-state: paused;
-}
-
-.about-tools-marquee-group {
-  display: flex;
-  gap: 0.875rem;
-  padding-right: 0.875rem;
-}
-
-.about-tool-card {
-  box-shadow:
-    0 10px 28px rgba(26, 26, 46, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-@keyframes about-tools-marquee-left {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes about-tools-marquee-right {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-tools-marquee-row {
-    overflow: visible;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .about-tools-marquee-track {
-    width: 100%;
-    flex-wrap: wrap;
-    animation: none;
-    transform: none;
-  }
-
-  .about-tools-marquee-group {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .marquee-duplicate {
-    display: none;
-  }
-}
-</style>

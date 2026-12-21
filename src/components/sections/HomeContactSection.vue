@@ -1,9 +1,7 @@
 <script setup>
 import { computed, reactive } from 'vue'
-import { Github, Linkedin } from 'lucide-vue-next'
-import BaseButton from '@/components/ui/BaseButton.vue'
-import BaseContainer from '@/components/ui/BaseContainer.vue'
-import SectionHeader from '@/components/ui/SectionHeader.vue'
+import { ArrowRight, ArrowUpRight } from 'lucide-vue-next'
+import BaseContainer from '@/components/BaseContainer.vue'
 import { siteConfig } from '@/data/site'
 
 const form = reactive({
@@ -17,22 +15,6 @@ const errors = reactive({
   email: '',
   message: '',
 })
-
-const quickContactLinks = [
-  {
-    label: 'LinkedIn',
-    href: siteConfig.linkedinUrl,
-    icon: Linkedin,
-    ariaLabel: `Buka profil LinkedIn ${siteConfig.name}`,
-  },
-  {
-    label: 'GitHub',
-    href: siteConfig.githubUrl,
-    icon: Github,
-    ariaLabel: `Buka profil GitHub ${siteConfig.name}`,
-  },
-]
-
 
 const mailtoHref = computed(() => {
   const name = form.name.trim()
@@ -68,128 +50,161 @@ const handleSubmit = () => {
 <template>
   <section
     id="kontak"
-    class="section-theme section-theme-contact section-spacing scroll-mt-24 bg-[#F4F6FB]"
+    class="relative overflow-hidden bg-canvas py-12 md:py-16 lg:py-24 scroll-mt-24"
   >
-    <BaseContainer
-      v-motion
-      :initial="{ opacity: 0, y: 14 }"
-      :visible-once="{ opacity: 1, y: 0, transition: { duration: 360 } }"
-      class="space-y-10 sm:space-y-12"
-    >
-      <SectionHeader
-        eyebrow="Kontak"
-        title="Hubungi saya untuk peran, proyek, atau diskusi yang relevan."
-        :description="contactDescription"
-        class="mx-auto max-w-3xl text-center"
-      />
+    <BaseContainer class="[--container-width:80rem]">
+      <!-- Section Header (Editorial) -->
+      <div class="mb-8 border-t border-border pt-10 md:mb-12 md:pt-14"></div>
 
-      <div
-        class="contact-card section-panel mx-auto w-full max-w-[46rem] rounded-[1.75rem] p-5 sm:p-6 lg:p-7"
-      >
-        <div class="contact-card__glow absolute inset-x-8 top-0 h-24 blur-3xl sm:inset-x-16" />
+      <!-- Split Layout -->
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
+        <!-- Left Side: Heading & Direct Links -->
+        <div class="space-y-6 lg:col-span-6 lg:space-y-8">
+          <h2
+            class="font-display text-3xl font-semibold leading-[1.08] tracking-tight text-textPrimary sm:text-5xl lg:text-6xl"
+          >
+            Mari diskusikan proyek atau peran Anda
+          </h2>
+          <p class="max-w-md text-sm leading-7 text-textSecondary sm:text-base">
+            Hubungi saya untuk peran tetap, proyek freelance, kolaborasi riset data, atau diskusi
+            teknis.
+          </p>
 
-        <div class="relative space-y-7">
-          <div class="mx-auto max-w-2xl space-y-2 text-center">
-            <p class="section-eyebrow text-xs font-medium uppercase tracking-[0.18em]">
-              Kirim Pesan
-            </p>
-            <p class="section-muted mx-auto max-w-2xl text-sm leading-7 sm:text-base">
-              <span class="block">Tulis pesan Anda di bawah.</span>
-              <span class="block">Email akan terbuka untuk ditinjau sebelum dikirim.</span>
-            </p>
+          <div class="space-y-4 pt-2">
+            <p class="text-xs font-medium text-textMuted">Saluran komunikasi</p>
+            <ul class="space-y-3 text-sm font-medium text-textSecondary">
+              <li>
+                <a
+                  :href="`mailto:${siteConfig.email}`"
+                  class="social-link inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
+                >
+                  <span>{{ siteConfig.email }}</span>
+                  <ArrowUpRight class="h-3.5 w-3.5" :stroke-width="1.5" />
+                </a>
+              </li>
+              <li>
+                <a
+                  :href="siteConfig.linkedinUrl"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="social-link inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight class="h-3.5 w-3.5" :stroke-width="1.5" />
+                </a>
+              </li>
+              <li>
+                <a
+                  :href="siteConfig.githubUrl"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="social-link inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight class="h-3.5 w-3.5" :stroke-width="1.5" />
+                </a>
+              </li>
+            </ul>
+
+            <div class="space-y-1 border-t border-border pt-4 text-xs text-textMuted">
+              <p>Status: {{ siteConfig.availability }}</p>
+              <p>Lokasi: {{ siteConfig.location }}</p>
+            </div>
           </div>
+        </div>
 
-          <form class="space-y-5" novalidate @submit.prevent="handleSubmit">
-            <div class="space-y-2">
-              <label for="contact-name" class="contact-label">Nama</label>
-              <input
-                id="contact-name"
-                v-model="form.name"
-                type="text"
-                name="name"
-                autocomplete="name"
-                class="contact-input"
-                :aria-invalid="Boolean(errors.name)"
-                :aria-describedby="errors.name ? 'contact-name-error' : undefined"
-                placeholder="Nama Anda"
-              />
-              <p v-if="errors.name" id="contact-name-error" class="contact-error">
-                {{ errors.name }}
+        <!-- Right Side: Contact Form -->
+        <div class="rounded-sm border border-border bg-surface p-6 sm:p-8 lg:col-span-6">
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-textPrimary">Kirim pesan</h3>
+              <p class="mt-1 text-sm text-textSecondary">
+                Isi form di bawah untuk membuka draf email di aplikasi email Anda.
               </p>
             </div>
 
-            <div class="space-y-2">
-              <label for="contact-email" class="contact-label">Email</label>
-              <input
-                id="contact-email"
-                v-model="form.email"
-                type="email"
-                name="email"
-                autocomplete="email"
-                class="contact-input"
-                :aria-invalid="Boolean(errors.email)"
-                :aria-describedby="errors.email ? 'contact-email-error' : undefined"
-                placeholder="nama@perusahaan.com"
-              />
-              <p v-if="errors.email" id="contact-email-error" class="contact-error">
-                {{ errors.email }}
-              </p>
-            </div>
+            <form class="space-y-5" novalidate @submit.prevent="handleSubmit">
+              <div class="space-y-1.5">
+                <label for="contact-name" class="block text-xs font-medium text-textPrimary"
+                  >Nama</label
+                >
+                <input
+                  id="contact-name"
+                  v-model="form.name"
+                  type="text"
+                  name="name"
+                  autocomplete="name"
+                  class="contact-input"
+                  :aria-invalid="Boolean(errors.name)"
+                  :aria-describedby="errors.name ? 'contact-name-error' : undefined"
+                  placeholder="Nama Anda"
+                />
+                <p
+                  v-if="errors.name"
+                  id="contact-name-error"
+                  class="mt-1 text-xs font-medium text-accent"
+                >
+                  {{ errors.name }}
+                </p>
+              </div>
 
-            <div class="space-y-2">
-              <label for="contact-message" class="contact-label">Pesan</label>
-              <textarea
-                id="contact-message"
-                v-model="form.message"
-                name="message"
-                rows="6"
-                class="contact-input contact-textarea"
-                :aria-invalid="Boolean(errors.message)"
-                :aria-describedby="errors.message ? 'contact-message-error' : undefined"
-                placeholder="Tulis pesan singkat Anda."
-              />
-              <p v-if="errors.message" id="contact-message-error" class="contact-error">
-                {{ errors.message }}
-              </p>
-            </div>
+              <div class="space-y-1.5">
+                <label for="contact-email" class="block text-xs font-medium text-textPrimary"
+                  >Email</label
+                >
+                <input
+                  id="contact-email"
+                  v-model="form.email"
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  class="contact-input"
+                  :aria-invalid="Boolean(errors.email)"
+                  :aria-describedby="errors.email ? 'contact-email-error' : undefined"
+                  placeholder="nama@perusahaan.com"
+                />
+                <p
+                  v-if="errors.email"
+                  id="contact-email-error"
+                  class="mt-1 text-xs font-medium text-accent"
+                >
+                  {{ errors.email }}
+                </p>
+              </div>
 
-            <div class="space-y-3 pt-1">
-              <BaseButton
-                type="submit"
-                variant="primary"
-                class="w-full justify-center py-3 text-base"
-              >
-                <span>Lanjutkan ke Email</span>
-              </BaseButton>
-              <p class="section-muted text-center text-xs leading-6 sm:text-sm">
-                Email akan terbuka dengan subjek dan isi pesan.
-              </p>
-            </div>
-          </form>
+              <div class="space-y-1.5">
+                <label for="contact-message" class="block text-xs font-medium text-textPrimary"
+                  >Pesan</label
+                >
+                <textarea
+                  id="contact-message"
+                  v-model="form.message"
+                  name="message"
+                  rows="5"
+                  class="contact-input min-h-[8rem] resize-y"
+                  :aria-invalid="Boolean(errors.message)"
+                  :aria-describedby="errors.message ? 'contact-message-error' : undefined"
+                  placeholder="Tulis detail pesan Anda"
+                />
+                <p
+                  v-if="errors.message"
+                  id="contact-message-error"
+                  class="mt-1 text-xs font-medium text-accent"
+                >
+                  {{ errors.message }}
+                </p>
+              </div>
 
-          <div class="contact-divider pt-6">
-            <p class="section-muted text-center text-xs uppercase tracking-[0.16em]">
-              Profil lainnya
-            </p>
-
-            <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <a
-                v-for="item in quickContactLinks"
-                :key="item.label"
-                :href="item.href"
-                :aria-label="item.ariaLabel"
-                target="_blank"
-                rel="noreferrer"
-                class="section-button-secondary inline-flex min-w-[9.5rem] items-center justify-center gap-2 rounded-xl border-[rgba(221,227,240,0.88)] bg-[rgba(255,255,255,0.92)] px-4 py-3 text-sm font-medium text-textPrimary transition-[transform,background-color,border-color,color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[rgba(221,227,240,1)] hover:bg-[rgba(239,243,251,1)] hover:text-accent"
-              >
-                <component :is="item.icon" class="h-4 w-4" />
-                <span>{{ item.label }}</span>
-              </a>
-            </div>
-
-            <p class="section-muted mt-4 text-center text-sm leading-7">
-              {{ siteConfig.availability }}
-            </p>
+              <div class="flex justify-end pt-2">
+                <button
+                  type="submit"
+                  class="section-button-primary inline-flex w-auto items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-medium active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <span>Lanjutkan ke email</span>
+                  <ArrowRight class="h-4 w-4" :stroke-width="1.5" />
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
@@ -198,57 +213,45 @@ const handleSubmit = () => {
 </template>
 
 <style scoped>
-.contact-card {
-  overflow: hidden;
+.social-link {
+  position: relative;
+  padding-bottom: 2px;
 }
 
-.contact-card__glow {
-  background: radial-gradient(circle, rgba(216, 243, 220, 0.28), transparent 72%);
-  pointer-events: none;
+.social-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 200ms ease;
 }
 
-.contact-label {
-  display: inline-block;
-  color: var(--color-text-primary);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+.social-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .contact-input {
   width: 100%;
-  border: 1px solid rgba(221, 227, 240, 0.9);
-  border-radius: 1rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(239, 243, 251, 0.96));
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
-  padding: 0.95rem 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
   transition:
     border-color 200ms ease,
-    box-shadow 200ms ease,
-    background-color 200ms ease;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    box-shadow 200ms ease;
 }
 
-.contact-input:focus {
+.contact-input:focus-visible {
   outline: none;
-  border-color: rgb(var(--section-accent-rgb) / 0.42);
-  box-shadow:
-    0 0 0 3px rgb(var(--section-accent-rgb) / 0.12),
-    0 10px 28px rgba(26, 26, 46, 0.12);
-}
-
-.contact-textarea {
-  min-height: 10rem;
-  resize: vertical;
-}
-
-.contact-error {
-  color: rgba(136, 150, 174, 0.94);
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-
-.contact-divider {
-  border-top: 1px solid rgba(221, 227, 240, 0.9);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgb(var(--color-accent-rgb) / 0.16);
 }
 </style>
