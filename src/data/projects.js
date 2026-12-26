@@ -512,6 +512,379 @@ export const projects = [
     },
   },
   {
+    id: 14,
+    slug: 'nusanetwatch-multi-site-ha-network-noc-monitoring',
+    title: 'NusaNetWatch - Jaringan Enterprise Multi-Gedung & Dashboard NOC',
+    category: 'Networking',
+    displayCategory: 'Studi Kasus · Network & Infrastructure',
+    shortDescription:
+      'Studi kasus simulasi perusahaan fintech (PT NusaPay Teknologi Finansial) untuk membangun jaringan 3 gedung yang tahan gangguan (eBGP, OSPF, VRRP), terenkripsi IPSec IKEv2, firewall Zero-Trust, dan dashboard NOC berbasis paket jaringan nyata.',
+    overview:
+      'NusaNetWatch adalah proyek laboratorium dan aplikasi pemantauan jaringan dengan studi kasus simulasi PT NusaPay Teknologi Finansial (perusahaan fiktif). Topologi 3 gedung dibangun memakai Docker Compose (11 container) dengan routing eBGP + OSPF, redundansi gateway VRRP, terowongan IPSec IKEv2, segmentasi firewall iptables, serta dashboard NOC Python FastAPI yang membaca telemetri langsung tanpa data palsu.',
+    problem: [
+      'Jalur WAN tunggal dan satu router gateway di kantor cabang menjadi titik rawan kegagalan yang dapat menghentikan transaksi ke Data Center pusat saat ISP atau router bermasalah.',
+      'Segmen LAN yang belum disekat membuka celah lateral movement dari perangkat WiFi tamu atau server uji coba menuju sistem pembayaran dan database inti di pusat.',
+      'Tanpa pemantauan terpusat, tim IT sulit melacak jalur internet yang sedang aktif saat failover, waktu pemulihan (RTO), maupun jumlah percobaan akses ilegal yang diblokir firewall.',
+    ],
+    approach: [
+      'Merancang topologi hub-and-spoke 3 gedung (HQ Jakarta AS 65001, Cabang 1 AS 65002, Cabang 2 Surabaya AS 65003) dengan Dual-ISP eBGP + OSPF bertimer cepat (1s/3s) serta pasangan router VRRP (keepalived) pada cabang.',
+      'Membungkus seluruh lalu lintas antar-gedung dengan IPSec IKEv2 (AES-256-SHA256) di atas IP Loopback, lalu menerapkan firewall iptables untuk memisahkan 4 VLAN cabang dan mengisolasi Ledger DB (10.10.200.10:5432) di HQ.',
+      'Membangun dashboard NOC NusaNetWatch (Python FastAPI) di VLAN 10 (NetOps) yang menarik data asli SNMPv2c dan agen telemetri setiap 2 detik, lengkap dengan peta 3D interaktif, inspektor CLI, tombol simulasi failover/serangan, serta ekspor CSV dan cetak PDF.',
+    ],
+    tools: [
+      'Docker',
+      'FRRouting (BGP & OSPF)',
+      'StrongSwan IPSec',
+      'Keepalived (VRRP)',
+      'Linux iptables',
+      'SNMPv2c',
+      'Python (FastAPI)',
+      'Cisco IOS',
+    ],
+    output:
+      'Platform laboratorium & pemantauan jaringan NusaNetWatch berbasis Docker Compose (11 container, 3 gedung) dan Python FastAPI, mencakup routing eBGP + OSPF, VRRP HA, IPSec IKEv2, firewall Zero-Trust, dashboard NOC 3D interaktif, ekspor CSV/PDF, skrip uji lab-ctl.sh, serta cetak biru Cisco Packet Tracer (.ios).',
+    insights:
+      'Pengujian langsung di atas paket jaringan nyata menunjukkan bahwa keandalan jaringan tidak cukup hanya dengan menambah jalur ISP cadangan. Redundansi di level routing (BGP/OSPF), perangkat (VRRP), enkripsi overlay di atas Loopback, serta pemantauan real-time dari VLAN manajemen membuat gangguan jalur maupun percobaan akses ilegal langsung terdeteksi dan terukur.',
+    cover: projectImage('nusanetwatch-peta-healthy.webp'),
+    links: {},
+    caseStudy: {
+      heroSummary:
+        'Studi kasus simulasi PT NusaPay Teknologi Finansial (perusahaan fiktif) yang mengimplementasikan jaringan 3 gedung High Availability secara nyata dengan FRRouting, StrongSwan IPSec, Keepalived VRRP, Linux iptables, SNMPv2c, dan dashboard NOC Python FastAPI.',
+      context: [
+        'Perusahaan teknologi finansial dengan kantor cabang yang mengakses sistem pembayaran inti di Data Center pusat membutuhkan jaringan yang tetap menyala, aman, dan terpantau setiap saat. Pada praktiknya, banyak jaringan kantor masih bergantung pada satu jalur internet, satu router gateway, serta segmen LAN yang mencampur perangkat staf, server uji coba, dan WiFi tamu.',
+        'NusaNetWatch dirancang untuk membangun topologi 3 gedung yang tahan gangguan, terenkripsi antar-gedung, dan memiliki dashboard NOC yang membaca kondisi paket jaringan secara langsung.',
+        'Catatan konteks proyek: PT NusaPay Teknologi Finansial merupakan perusahaan fiktif (studi kasus simulasi) untuk memodelkan skenario jaringan perusahaan fintech/payment gateway. Layanan aplikasinya (HQ Payment API dan Ledger DB) disimulasikan dengan server HTTP ringan di dalam lab. Namun, seluruh sistem jaringan dan pemantauannya berjalan nyata: pertukaran rute oleh daemon FRRouting (bgpd & ospfd) dan Keepalived (VRRP), enkripsi antar-gedung oleh StrongSwan IPSec (IKEv2 AES-256), pemblokiran paket oleh kernel Linux iptables (penghitung pkts/bytes langsung dari kernel), serta telemetri dashboard dari SNMPv2c (snmpd), vtysh, swanctl, dan ICMP ping setiap 2 detik—bukan data tiruan.',
+      ],
+      problemHighlights: [
+        {
+          title: 'Single point of failure di WAN dan gateway',
+          description:
+            'Putusnya ISP utama atau matinya satu router cabang bisa menghentikan operasional tim keuangan dan akses ke kantor pusat.',
+          implication:
+            'Dibutuhkan jalur internet cadangan dan router cadangan yang mengambil alih secara otomatis.',
+        },
+        {
+          title: 'Risiko lateral movement antar-segmen',
+          description:
+            'Jaringan kantor tanpa sekat membuka celah bagi perangkat WiFi tamu atau server staging/sandbox untuk menjangkau sistem pembayaran dan database inti di Data Center pusat.',
+          implication: 'Akses langsung lintas VLAN menuju database pusat wajib diblokir.',
+        },
+        {
+          title: 'Minimnya visibilitas operasional dan laporan SLA',
+          description:
+            'Tim IT kesulitan memastikan jalur aktif saat failover, lama waktu pemulihan (RTO), serta jumlah percobaan akses ilegal tanpa pemantauan terpusat.',
+          implication: 'Audit insiden dan pelaporan SLA menjadi lambat dan rawan terlewat.',
+        },
+      ],
+      approachGroups: [
+        {
+          title: 'Arsitektur 3 Gedung Hub-and-Spoke (BGP, OSPF & VRRP HA)',
+          description:
+            'Menghubungkan Gedung 1 (HQ Jakarta AS 65001) ke Gedung 2 (Cabang 1 AS 65002) dan Gedung 3 (Cabang 2 Surabaya AS 65003). Jalur Dual-ISP diatur eBGP + OSPF bertimer cepat (1s/3s) untuk failover di bawah 5 detik, sementara Cabang 1 memakai rtr-branch-1 (Master) dan rtr-branch-2 (Backup) berbasis VRRP (keepalived).',
+        },
+        {
+          title: 'Enkripsi IPSec IKEv2 & Segmentasi Firewall 3-Tier',
+          description:
+            'Lalu lintas antar-gedung dibungkus tunnel IPSec IKEv2 (AES-256-SHA256) di atas IP Loopback agar sesi tidak putus saat jalur WAN berganti. Aturan iptables memisahkan 4 VLAN cabang (NetOps, Staff, Sandbox, Guest) dan mengisolasi Tier-3 Ledger DB (10.10.200.10:5432) di HQ hanya untuk App Tier.',
+        },
+        {
+          title: 'Dashboard NOC Interaktif, Peta 3D & Laporan SLA',
+          description:
+            'Server NusaNetWatch di VLAN 10 (NetOps) menarik data asli via SNMPv2c dan agen telemetri setiap 2 detik, lalu menampilkannya di antarmuka 3 kolom dengan peta 3D 3 gedung, inspektor CLI (BGP, OSPF, IPSec, Routing), tombol uji failover/serangan, serta ekspor CSV dan cetak PDF.',
+        },
+      ],
+      insightHighlights: [
+        {
+          eyebrow: 'Arsitektur Alur',
+          title: 'Redundansi berlapis di WAN dan gateway cabang',
+          description:
+            'Pemisahan peran eBGP/OSPF di sisi WAN dan VRRP di sisi LAN menjaga koneksi tetap hidup saat ISP-A putus atau router utama dialihkan.',
+          implication:
+            'Penempatan endpoint IPSec pada IP Loopback menjaga terowongan tetap aktif tanpa negosiasi ulang dari nol saat jalur internet berpindah.',
+        },
+        {
+          eyebrow: 'Keamanan',
+          title: 'Zero-Trust antar-VLAN dan isolasi database pusat',
+          description:
+            'Aturan firewall stateful di cabang (FW-02, FW-03, FW-99) dan di HQ (HQ_DB_LATERAL_DROP) menghentikan trafik ilegal langsung di router.',
+          implication:
+            'Setiap paket terblokir tercatat oleh penghitung kernel iptables sehingga dapat diaudit langsung dari dashboard maupun CLI.',
+        },
+        {
+          eyebrow: 'Pelaporan',
+          title: 'Telemetri asli terhubung ke riwayat insiden dan ekspor SLA',
+          description:
+            'Administrator tidak perlu mengumpulkan log secara manual dari tiap router saat terjadi gangguan atau audit jaringan.',
+          implication:
+            'Waktu failover (RTO), tren latensi RTT, persentase SLA sesi, dan rincian blokir keamanan langsung dirangkum dalam laporan CSV maupun cetak PDF.',
+        },
+      ],
+      impact: [
+        'Ketersediaan jaringan antar-gedung terjaga dengan perpindahan jalur Dual-ISP otomatis dalam ~1–2 detik (< 5 detik) dan redundansi gateway VRRP tanpa memutus sesi IPSec yang berjalan.',
+        'Isolasi jaringan terbukti efektif: akses dari VLAN 40 (Guest), VLAN 30 (Sandbox), dan percobaan akses langsung ke Ledger DB di HQ terblokir 100% serta tercatat akurat di audit firewall.',
+        'Pemantauan multi-gedung, inspeksi status router (BGP, OSPF, IPSec), simulasi failover/keamanan dari UI, dan pelaporan SLA terpusat dalam aplikasi Docker ringan (arm64/amd64) lengkap dengan konfigurasi Cisco IOS untuk Packet Tracer.',
+      ],
+      appPreview: {
+        imageSrc: projectImage('nusanetwatch-peta-healthy.webp'),
+        imageAlt: 'Dashboard NOC NusaNetWatch Peta 3 Gedung',
+        description:
+          'Cuplikan antarmuka NusaNetWatch: peta topologi 3 gedung kondisi normal, simulasi failover ISP dan VRRP, grafik latensi RTT, riwayat kejadian, inspektor CLI router langsung, serta detail setiap router dan tunnel IPSec.',
+        images: [
+          {
+            src: projectImage('nusanetwatch-peta-healthy.webp'),
+            alt: 'Peta 3 Gedung NusaNetWatch kondisi normal',
+            label: 'Peta 3 Gedung (Normal)',
+            caption:
+              'Topologi 3 gedung dalam kondisi normal: jalur ISP-A aktif, terowongan IPSec IKEv2 terhubung, rtr-branch-1 menjadi VRRP Master, dan SLA 100%.',
+          },
+          {
+            src: projectImage('nusanetwatch-failover-isp.webp'),
+            alt: 'Simulasi failover ISP-A ke ISP-B di NusaNetWatch',
+            label: 'Failover ISP-A ke ISP-B',
+            caption:
+              'Saat ISP-A diputus, trafik otomatis berpindah ke jalur cadangan ISP-B dengan latensi 0,31 ms dan SLA tetap terjaga di 100%.',
+          },
+          {
+            src: projectImage('nusanetwatch-vrrp-failover.webp'),
+            alt: 'Simulasi failover VRRP pada Cabang 1',
+            label: 'Failover VRRP',
+            caption:
+              'Pengalihan peran rtr-branch-1 ke BACKUP sehingga gateway cabang berpindah ke router cadangan rtr-branch-2 tanpa menghentikan pemantauan.',
+          },
+          {
+            src: projectImage('nusanetwatch-kecepatan-respon.webp'),
+            alt: 'Tab Kecepatan dan Respon di NusaNetWatch',
+            label: 'Kecepatan & Respon',
+            caption:
+              'Grafik tren latensi RTT menuju HQ Payment API beserta status dan trafik RX/TX (kbps) setiap interface router cabang.',
+          },
+          {
+            src: projectImage('nusanetwatch-riwayat-kejadian.webp'),
+            alt: 'Tab Riwayat Kejadian di NusaNetWatch',
+            label: 'Riwayat Kejadian',
+            caption:
+              'Catatan insiden failover WAN (RTO 2 detik), perpindahan VRRP HA, simulasi serangan HQ_DB_LATERAL_DROP, dan hasil uji koneksi.',
+          },
+          {
+            src: projectImage('nusanetwatch-status-router-live.webp'),
+            alt: 'Tab Status Router Live BGP Summary di NusaNetWatch',
+            label: 'Status Router Live',
+            caption:
+              'Inspektor keluaran CLI langsung dari router untuk memantau BGP Summary, OSPF Neighbors, IPSec IKEv2 SA, dan tabel routing.',
+          },
+          {
+            src: projectImage('nusanetwatch-detail-branch-2.webp'),
+            alt: 'Panel detail router cadangan rtr-branch-2 sebagai VRRP Master',
+            label: 'Detail rtr-branch-2',
+            caption:
+              'Detail router cadangan Cabang 1 saat mengambil alih peran VRRP Master lengkap dengan status ASN BGP, tetangga OSPF, dan keenam interface.',
+          },
+          {
+            src: projectImage('nusanetwatch-detail-sby.webp'),
+            alt: 'Panel detail router Cabang 2 Surabaya',
+            label: 'Detail rtr-sby',
+            caption:
+              'Informasi Gedung 3 (Cabang 2 Surabaya, AS 65003) mencakup alamat Loopback 10.254.0.4/32 dan status terowongan IPSec menuju HQ.',
+          },
+          {
+            src: projectImage('nusanetwatch-detail-hq.webp'),
+            alt: 'Panel detail router inti pusat Jakarta',
+            label: 'Detail rtr-hq',
+            caption:
+              'Ringkasan router inti Jakarta (AS 65001), IP Loopback, jumlah blokir akses ilegal ke DB (6 paket), serta status interface WAN dan App Tier.',
+          },
+          {
+            src: projectImage('nusanetwatch-detail-ipsec.webp'),
+            alt: 'Panel parameter terowongan IPSec IKEv2',
+            label: 'Tunnel IPSec IKEv2',
+            caption:
+              'Status terowongan terenkripsi ESTABLISHED dengan cipher IKEv2 AES256-SHA256 beserta volume paket TX dan RX terenkripsi.',
+          },
+          {
+            src: projectImage('nusanetwatch-detail-hq-payment.webp'),
+            alt: 'Panel detail HQ Payment API pada App Tier',
+            label: 'HQ Payment API',
+            caption:
+              'Pemantauan endpoint pembayaran pusat 10.10.100.10:8080 (App Tier) dengan status HTTP 200 OK dan latensi 0,33 ms.',
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: 15,
+    slug: 'cungking-shoescleaning-kasir-booking-keuangan',
+    title: 'Cungking.Shoescleaning - Sistem Kasir, Booking & Keuangan',
+    category: 'Fullstack',
+    displayCategory: 'Proyek Nyata · Operasional UMKM',
+    shortDescription:
+      'Aplikasi web nyata untuk studio cuci sepatu Cungking.Shoescleaning yang mengelola booking mandiri pelanggan, operasional kasir 4 tahap, pelacakan status cucian real-time, HPP per treatment, hingga tutup buku periode dan bagi hasil owner.',
+    overview:
+      'Cungking.Shoescleaning adalah aplikasi web SPA berbasis TypeScript, Vite, dan Firebase yang dipakai untuk kebutuhan operasional nyata studio cuci sepatu. Sistem ini menghubungkan sisi pelanggan (katalog, booking, pantau pesanan) dengan panel kasir dan owner (konfirmasi pesanan, HPP per treatment, cek fisik uang cash, tutup buku periode tanggal 13–12, serta bagi hasil owner) secara real-time antar perangkat.',
+    problem: [
+      'Pesanan pelanggan (termasuk pilihan titik drop mitra, foto kondisi awal, dan bukti transfer DP/lunas) sebelumnya dicatat manual lewat chat sehingga rawan terlewat, sementara pelanggan tidak bisa memantau progres sepatunya sendiri.',
+      'Perubahan layanan di tengah pengerjaan atau pelunasan sisa DP berisiko menimbulkan selisih dan penyerahan sepatu sebelum lunas jika tidak ada penguncian tahap, ditambah pesanan mendekati deadline sulit terpantau cepat.',
+      'Perhitungan HPP tiap treatment, pengeluaran talangan (reimburse), cicilan alat, pengecekan uang cash fisik di laci vs catatan sistem, dan bagi hasil owner setiap siklus tanggal 13–12 masih memakan waktu di spreadsheet terpisah.',
+    ],
+    approach: [
+      'Membangun alur client site (/, /booking, /pantau) dengan pilihan jemput alamat atau titik drop mitra terhubung Google Maps, kompresi foto otomatis ke WebP, serta alur admin 4 tahap (Masuk, Dicuci, Selesai, Diambil) lengkap dengan penguncian status belum lunas dan template follow-up WhatsApp otomatis.',
+      'Menyediakan menu Master Data terpusat untuk layanan, tarif, estimasi hari, titik drop mitra, karyawan, tampilan nota, dan rincian HPP per treatment (harga beli, takaran pakai, tenaga kerja, overhead), lengkap dengan impor massal Excel (.xlsx), CSV Google Sheets, maupun JSON.',
+      'Merancang ringkasan keuangan per periode (tanggal 13–12) yang menghitung omzet, laba bersih setelah HPP dan pengeluaran riil, piutang, fitur Cek Fisik Uang Cash, generator Nota PNG otomatis, serta pencatatan Tutup Buku untuk penggajian dan bagi hasil owner.',
+    ],
+    tools: ['TypeScript', 'Firebase Auth', 'Cloud Firestore'],
+    output:
+      'Aplikasi web SPA Cungking.Shoescleaning berbasis TypeScript, Vite, dan Firebase dengan halaman publik pelanggan (Welcome, Booking, Pantau), panel kasir dan admin multi-perangkat, manajemen Master & HPP treatment, impor .xlsx/.csv, generator Nota PNG, serta laporan tutup buku periode yang di-deploy ke Vercel.',
+    insights:
+      'Digitalisasi operasional UMKM jasa cuci sepatu perlu menyeimbangkan kecepatan input di kasir dengan ketertiban alur kas dan pengerjaan. Pemisahan client site dan admin site, validasi pelunasan sebelum serah terima, serta pembukuan berbasis periode tutup buku membuat operasional harian lebih terkendali tanpa membebani tim.',
+    cover: projectImage('cungking-dashboard-admin.webp'),
+    links: {
+      demo: 'https://cungkingshoescleaning.vercel.app',
+      demoLabel: 'Live Demo',
+    },
+    caseStudy: {
+      heroSummary:
+        'Implementasi nyata (bukan proyek simulasi) untuk studio cuci sepatu Cungking.Shoescleaning berbasis TypeScript, Vite, dan Firebase—menyatukan booking pelanggan, kasir, HPP per treatment, cek fisik uang cash, dan tutup buku periode tanggal 13–12.',
+      context: [
+        'Proyek ini adalah implementasi operasional nyata (bukan dummy project) untuk studio cuci sepatu Cungking.Shoescleaning. Operasional shoe care tidak hanya mencatat transaksi masuk, tetapi juga menghubungkan penerimaan pesanan dari pelanggan (antar-jemput maupun titik drop mitra), pengerjaan di bengkel (Masuk → Dicuci → Selesai → Diambil), penagihan DP atau sisa pembayaran, hingga pembukuan periode tanggal 13–12 setiap bulan.',
+        'Sebelumnya pencatatan masih mengandalkan spreadsheet terpisah sehingga pesanan melewati deadline, pengecekan uang cash di laci kasir, dan perhitungan laba bersih setelah HPP bahan maupun talangan biaya sulit dipantau secara real-time oleh kedua owner. Aplikasi ini menyatukan sisi pelanggan (client site) dan kasir/owner (admin site) dalam satu sistem yang sinkron antar perangkat.',
+      ],
+      problemHighlights: [
+        {
+          title: 'Order masuk dan status cucian belum terhubung',
+          description:
+            'Pesanan pelanggan, titik drop mitra, foto kondisi awal, dan bukti transfer DP/lunas sebelumnya dicatat manual lewat chat sehingga rawan terlewat.',
+          implication: 'Pelanggan tidak bisa memantau progres sepatunya sendiri secara mandiri.',
+        },
+        {
+          title: 'Kontrol pembayaran, ubah layanan, dan deadline rentan selisih',
+          description:
+            'Pelanggan terkadang mengubah layanan di tengah proses atau belum melunasi biaya setelah DP, tanpa aturan penguncian tahap yang mencegah serah terima sebelum lunas.',
+          implication:
+            'Pesanan yang mendekati atau melewati deadline juga sulit dipantau cepat di meja kasir.',
+        },
+        {
+          title: 'Pembukuan kas, HPP, talangan, dan bagi hasil masih manual',
+          description:
+            'Tiap treatment punya komposisi bahan dan tenaga kerja berbeda, ditambah pengeluaran talangan (reimburse), cicilan alat, dan siklus tutup buku bulanan (tgl 13–12).',
+          implication:
+            'Mencocokkan uang cash fisik di laci vs catatan sistem dan menghitung bagi hasil owner di spreadsheet memakan waktu.',
+        },
+      ],
+      approachGroups: [
+        {
+          title: 'Alur 4 Tahap, Booking Mandiri & Follow-Up WhatsApp',
+          description:
+            'Sisi pelanggan (/, /booking, /pantau) menyediakan katalog treatment, jemput alamat atau titik drop mitra terhubung Google Maps, kompresi foto otomatis ke WebP, dan pelacakan kode pesanan. Di sisi admin, pesanan melewati konfirmasi masuk hingga 4 tahap (Masuk → Dicuci → Selesai → Diambil) dengan penguncian sebelum lunas, penyesuaian harga saat ubah layanan, dan template pesan WhatsApp otomatis.',
+        },
+        {
+          title: 'Master Data Terpusat & Rincian HPP per Treatment',
+          description:
+            'Layanan, tarif, estimasi hari, titik drop mitra, karyawan, tampilan nota, dan komponen HPP per treatment (harga beli, takaran pakai, tenaga kerja, overhead) dikelola di menu Master, lengkap dengan impor massal Excel (.xlsx), CSV Google Sheets, dan JSON beserta preview baris valid/gagal dan deteksi duplikat.',
+        },
+        {
+          title: 'Dashboard Real-Time, Cek Fisik Cash & Tutup Buku',
+          description:
+            'Ringkasan keuangan per periode (tgl 13–12) merangkum omzet, laba bersih setelah HPP dan pengeluaran riil, piutang, serta fitur Cek Fisik Uang Cash untuk mencocokkan uang tunai di tangan dengan sistem. Siklus ditutup dengan laporan periode dan pencatatan Tutup Buku untuk penggajian serta bagi hasil owner.',
+        },
+      ],
+      insightHighlights: [
+        {
+          eyebrow: 'Arsitektur Alur',
+          title: 'Sinkronisasi real-time antar peran dengan fallback lokal',
+          description:
+            'Pemilik dan admin memantau data yang sama secara bersamaan lewat Firebase Authentication dan Cloud Firestore dengan offline persistence.',
+          implication:
+            'Mode penyimpanan lokal (localStorage) tetap disiapkan sebagai cadangan agar operasional tetap berjalan di berbagai kondisi jaringan.',
+        },
+        {
+          eyebrow: 'Validasi Data',
+          title: 'Penguncian tahap dan kompresi media menjaga kerapian data',
+          description:
+            'Status Diambil terkunci otomatis selama sisa tagihan belum Rp0, sedangkan pesanan khusus (tas, reglue, unyellowing) diarahkan lewat konfirmasi harga admin.',
+          implication:
+            'Seluruh unggahan bukti transfer dan foto sepatu dikompres ke WebP dengan pembersihan FIFO agar storage tetap ringan.',
+        },
+        {
+          eyebrow: 'Pelaporan',
+          title: 'Kas fisik, HPP, dan nota pelanggan langsung siap pakai',
+          description:
+            'Admin tidak perlu menghitung ulang selisih tunai vs QRIS/transfer di spreadsheet atau mendesain nota secara manual.',
+          implication:
+            'Nota PNG siap kirim, template follow-up WhatsApp, dan rekap periode terhubung langsung ke transaksi aktif.',
+        },
+      ],
+      impact: [
+        'Transparansi pesanan dan ketepatan deadline meningkat lewat halaman pantau mandiri pelanggan (/pantau), indikator keterlambatan otomatis di dashboard admin, dan template follow-up WhatsApp sesuai metode bayar serta lokasi ambil.',
+        'Kebocoran pembayaran dan kesalahan hitung HPP berkurang berkat penguncian status belum lunas, pencatatan penyesuaian harga saat ubah layanan, serta kalkulasi HPP per komponen treatment dan talangan biaya (reimburse).',
+        'Pemantauan uang cash, tren pemasukan, dan tutup buku bulanan (tgl 13–12) tersedia dalam satu dashboard interaktif dengan impor data .xlsx/.csv, Nota PNG otomatis, dan ekspor laporan.',
+      ],
+      appPreview: {
+        imageSrc: projectImage('cungking-dashboard-admin.webp'),
+        imageAlt: 'Dashboard Admin Cungking.Shoescleaning',
+        description:
+          'Cuplikan antarmuka Cungking.Shoescleaning dari sisi pelanggan (beranda, lacak pesanan, dan Nota PNG) hingga panel admin (dashboard keuangan real-time, input order, daftar order, pengeluaran, tutup buku periode, dan master data).',
+        images: [
+          {
+            src: projectImage('cungking-dashboard-admin.webp'),
+            alt: 'Halaman Dashboard Admin Cungking.Shoescleaning',
+            label: 'Dashboard Admin',
+            caption:
+              'Ringkasan cucian terbaru, omzet periode tanggal 13–12, uang cash fisik, pengeluaran, tren pemasukan, distribusi tipe cuci, dan aksi cepat.',
+          },
+          {
+            src: projectImage('cungking-welcome.webp'),
+            alt: 'Halaman Beranda Pelanggan Cungking.Shoescleaning',
+            label: 'Beranda Pelanggan',
+            caption:
+              'Halaman publik pelanggan dengan pintasan pemesanan, katalog treatment, informasi layanan, serta kolom pantau kode pesanan.',
+          },
+          {
+            src: projectImage('cungking-order-baru.webp'),
+            alt: 'Halaman Order Sepatu Masuk Cungking.Shoescleaning',
+            label: 'Order Sepatu Masuk',
+            caption:
+              'Formulir input pesanan mendukung jemput alamat atau titik drop mitra, multi-sepatu, tarif normal/khusus, dan pilihan bayar nanti, DP, atau lunas.',
+          },
+          {
+            src: projectImage('cungking-daftar-order.webp'),
+            alt: 'Halaman Daftar Order Cungking.Shoescleaning',
+            label: 'Daftar Order',
+            caption:
+              'Daftar pesanan aktif lengkap dengan filter periode dan lokasi, indikator sisa waktu serta status pembayaran, tombol lanjut tahap, dan follow-up WhatsApp.',
+          },
+          {
+            src: projectImage('cungking-pengeluaran.webp'),
+            alt: 'Halaman Pengeluaran Cicilan dan Modal Cungking.Shoescleaning',
+            label: 'Pengeluaran & Reimburse',
+            caption:
+              'Pencatatan biaya operasional, status talangan (reimburse), barang cicilan, investasi, serta akses ke rincian HPP per treatment.',
+          },
+          {
+            src: projectImage('cungking-laporan-periode.webp'),
+            alt: 'Halaman Laporan dan Tutup Buku Cungking.Shoescleaning',
+            label: 'Laporan & Tutup Buku',
+            caption:
+              'Rekap periode payroll tanggal 13–12 meliputi pemasukan diterima, piutang, pengeluaran riil, perhitungan laba setelah HPP, dan tombol Tutup Buku.',
+          },
+          {
+            src: projectImage('cungking-master-data.webp'),
+            alt: 'Halaman Master Data dan Pengaturan Cungking.Shoescleaning',
+            label: 'Master Data',
+            caption:
+              'Pusat pengaturan payroll dan rumus laba, katalog treatment, karyawan dan gaji, titik drop mitra, kustomisasi nota, serta impor Excel/CSV.',
+          },
+          {
+            src: projectImage('cungking-pantau-nota.webp'),
+            alt: 'Halaman Pantau Pesanan dan Nota PNG Cungking.Shoescleaning',
+            label: 'Pantau & Nota PNG',
+            caption:
+              'Halaman lacak mandiri pelanggan yang menampilkan progres 4 tahap cucian beserta pratinjau dan unduhan Nota PNG resmi.',
+          },
+        ],
+      },
+    },
+  },
+  {
     id: 1,
     slug: 'global-video-game-market-analysis-dashboard',
     title: 'Global Video Game Market Analysis Dashboard',
