@@ -546,7 +546,10 @@ export const projects = [
     insights:
       'Pengujian langsung di atas paket jaringan nyata menunjukkan bahwa keandalan jaringan tidak cukup hanya dengan menambah jalur ISP cadangan. Redundansi di level routing (BGP/OSPF), perangkat (VRRP), enkripsi overlay di atas Loopback, serta pemantauan real-time dari VLAN manajemen membuat gangguan jalur maupun percobaan akses ilegal langsung terdeteksi dan terukur.',
     cover: projectImage('nusanetwatch-peta-healthy.webp'),
-    links: {},
+    links: {
+      demo: 'https://nusanet-watch-lx11x88mt-alvitodwips-projects.vercel.app/',
+      demoLabel: 'Live Demo',
+    },
     caseStudy: {
       heroSummary:
         'Studi kasus simulasi PT NusaPay Teknologi Finansial (perusahaan fiktif) yang mengimplementasikan jaringan 3 gedung High Availability secara nyata dengan FRRouting, StrongSwan IPSec, Keepalived VRRP, Linux iptables, SNMPv2c, dan dashboard NOC Python FastAPI.',
@@ -2259,4 +2262,4 @@ export const projects = [
       pptLabel: 'PPT Canva',
     },
   },
-]
+].sort((a, b) => b.id - a.id)
