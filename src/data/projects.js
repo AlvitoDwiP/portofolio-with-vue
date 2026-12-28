@@ -514,37 +514,36 @@ export const projects = [
   {
     id: 14,
     slug: 'nusanetwatch-multi-site-ha-network-noc-monitoring',
-    title: 'NusaNetWatch - Jaringan Enterprise Multi-Gedung & Dashboard NOC',
+    title: 'NusaNetWatch - Jaringan Multi-Gedung, NOC & Inventaris Aset TI',
     category: 'Networking',
     displayCategory: 'Studi Kasus · Network & Infrastructure',
     shortDescription:
-      'Studi kasus simulasi perusahaan fintech (PT NusaPay Teknologi Finansial) untuk membangun jaringan 3 gedung yang tahan gangguan (eBGP, OSPF, VRRP), terenkripsi IPSec IKEv2, firewall Zero-Trust, dan dashboard NOC berbasis paket jaringan nyata.',
+      'Studi kasus simulasi PT NusaPay yang menyatukan pemantauan kesehatan jaringan 3 gedung (jalur cadangan otomatis & IPSec) dengan pengelolaan inventaris aset TI, peringatan garansi, dan cetak BAST.',
     overview:
-      'NusaNetWatch adalah proyek laboratorium dan aplikasi pemantauan jaringan dengan studi kasus simulasi PT NusaPay Teknologi Finansial (perusahaan fiktif). Topologi 3 gedung dibangun memakai Docker Compose (11 container) dengan routing eBGP + OSPF, redundansi gateway VRRP, terowongan IPSec IKEv2, segmentasi firewall iptables, serta dashboard NOC Python FastAPI yang membaca telemetri langsung tanpa data palsu.',
+      'NusaNetWatch adalah proyek laboratorium dan aplikasi web operasional TI berbasis studi kasus simulasi PT NusaPay (perusahaan fiktif). Aplikasi ini memantau kesehatan koneksi antar-gedung secara langsung di Docker sekaligus mengelola siklus hidup perangkat keras, masa berlaku garansi, kontrak layanan internet, lisensi keamanan, serta penerbitan Berita Acara Serah Terima (BAST).',
     problem: [
-      'Jalur WAN tunggal dan satu router gateway di kantor cabang menjadi titik rawan kegagalan yang dapat menghentikan transaksi ke Data Center pusat saat ISP atau router bermasalah.',
-      'Segmen LAN yang belum disekat membuka celah lateral movement dari perangkat WiFi tamu atau server uji coba menuju sistem pembayaran dan database inti di pusat.',
-      'Tanpa pemantauan terpusat, tim IT sulit melacak jalur internet yang sedang aktif saat failover, waktu pemulihan (RTO), maupun jumlah percobaan akses ilegal yang diblokir firewall.',
+      'Jika kantor cabang hanya mengandalkan satu jalur internet atau satu perangkat penghubung, gangguan kecil dapat menghentikan pekerjaan seluruh staf di gedung tersebut.',
+      'Jaringan WiFi tamu, server uji coba, komputer staf, dan server keuangan utama tidak boleh berada di jalur yang sama karena berisiko membuka akses menuju sistem inti perusahaan.',
+      'Daftar perangkat jaringan, laptop staf, kontrak layanan internet, dan lisensi keamanan sering tercecer di berkas terpisah sehingga sulit melacak status servis, penanggung jawab, maupun kontrak yang hampir berakhir.',
     ],
     approach: [
-      'Merancang topologi hub-and-spoke 3 gedung (HQ Jakarta AS 65001, Cabang 1 AS 65002, Cabang 2 Surabaya AS 65003) dengan Dual-ISP eBGP + OSPF bertimer cepat (1s/3s) serta pasangan router VRRP (keepalived) pada cabang.',
-      'Membungkus seluruh lalu lintas antar-gedung dengan IPSec IKEv2 (AES-256-SHA256) di atas IP Loopback, lalu menerapkan firewall iptables untuk memisahkan 4 VLAN cabang dan mengisolasi Ledger DB (10.10.200.10:5432) di HQ.',
-      'Membangun dashboard NOC NusaNetWatch (Python FastAPI) di VLAN 10 (NetOps) yang menarik data asli SNMPv2c dan agen telemetri setiap 2 detik, lengkap dengan peta 3D interaktif, inspektor CLI, tombol simulasi failover/serangan, serta ekspor CSV dan cetak PDF.',
+      'Merancang koneksi gedung pusat (Jakarta), Cabang 1, dan Cabang 2 (Surabaya) dengan dua jalur internet dan perangkat cadangan otomatis agar lalu lintas kerja langsung berpindah tanpa memutus komunikasi terenkripsi.',
+      'Memisahkan setiap zona kerja agar tamu dan lingkungan uji coba tidak dapat mengakses pusat data keuangan, lalu menampilkan kondisi koneksi, kecepatan respons, riwayat gangguan, serta simulasi uji gangguan di halaman Operasional NOC yang nyaman di komputer maupun ponsel.',
+      'Menambahkan halaman Inventaris Aset & Lisensi TI yang menautkan status hidup perangkat jaringan langsung dari pemantauan, menandai kontrak atau garansi mendekati kedaluwarsa, mencatat mutasi penanggung jawab, mengekspor CSV, serta menyediakan format cetak Berita Acara Serah Terima (BAST) resmi.',
     ],
     tools: [
+      'Python FastAPI',
       'Docker',
-      'FRRouting (BGP & OSPF)',
+      'FRRouting',
       'StrongSwan IPSec',
-      'Keepalived (VRRP)',
-      'Linux iptables',
-      'SNMPv2c',
-      'Python (FastAPI)',
+      'Keepalived',
       'Cisco IOS',
+      'HTML/CSS/JS',
     ],
     output:
-      'Platform laboratorium & pemantauan jaringan NusaNetWatch berbasis Docker Compose (11 container, 3 gedung) dan Python FastAPI, mencakup routing eBGP + OSPF, VRRP HA, IPSec IKEv2, firewall Zero-Trust, dashboard NOC 3D interaktif, ekspor CSV/PDF, skrip uji lab-ctl.sh, serta cetak biru Cisco Packet Tracer (.ios).',
+      'Laboratorium jaringan multi-gedung tahan gangguan yang dijalankan secara nyata di Docker, dilengkapi aplikasi web pemantauan jaringan dan manajemen aset TI (NusaNetWatch), pratinjau interaktif daring, serta cetak biru konfigurasi perangkat Cisco.',
     insights:
-      'Pengujian langsung di atas paket jaringan nyata menunjukkan bahwa keandalan jaringan tidak cukup hanya dengan menambah jalur ISP cadangan. Redundansi di level routing (BGP/OSPF), perangkat (VRRP), enkripsi overlay di atas Loopback, serta pemantauan real-time dari VLAN manajemen membuat gangguan jalur maupun percobaan akses ilegal langsung terdeteksi dan terukur.',
+      'Pengelolaan infrastruktur TI di perusahaan tidak hanya soal menjaga kabel dan router tetap menyala, tetapi juga memastikan tim operasional dapat langsung melihat dampak gangguan dan melacak tanggung jawab aset dengan cepat.',
     cover: projectImage('nusanetwatch-peta-healthy.webp'),
     links: {
       demo: 'https://nusanet-watch-lx11x88mt-alvitodwips-projects.vercel.app/',
@@ -552,86 +551,87 @@ export const projects = [
     },
     caseStudy: {
       heroSummary:
-        'Studi kasus simulasi PT NusaPay Teknologi Finansial (perusahaan fiktif) yang mengimplementasikan jaringan 3 gedung High Availability secara nyata dengan FRRouting, StrongSwan IPSec, Keepalived VRRP, Linux iptables, SNMPv2c, dan dashboard NOC Python FastAPI.',
+        'Studi kasus simulasi PT NusaPay (perusahaan fiktif) dengan jaringan 3 gedung yang dijalankan nyata di Docker, dilengkapi pemantauan operasional NOC dan manajemen inventaris aset, garansi, lisensi, serta cetak BAST.',
       context: [
-        'Perusahaan teknologi finansial dengan kantor cabang yang mengakses sistem pembayaran inti di Data Center pusat membutuhkan jaringan yang tetap menyala, aman, dan terpantau setiap saat. Pada praktiknya, banyak jaringan kantor masih bergantung pada satu jalur internet, satu router gateway, serta segmen LAN yang mencampur perangkat staf, server uji coba, dan WiFi tamu.',
-        'NusaNetWatch dirancang untuk membangun topologi 3 gedung yang tahan gangguan, terenkripsi antar-gedung, dan memiliki dashboard NOC yang membaca kondisi paket jaringan secara langsung.',
-        'Catatan konteks proyek: PT NusaPay Teknologi Finansial merupakan perusahaan fiktif (studi kasus simulasi) untuk memodelkan skenario jaringan perusahaan fintech/payment gateway. Layanan aplikasinya (HQ Payment API dan Ledger DB) disimulasikan dengan server HTTP ringan di dalam lab. Namun, seluruh sistem jaringan dan pemantauannya berjalan nyata: pertukaran rute oleh daemon FRRouting (bgpd & ospfd) dan Keepalived (VRRP), enkripsi antar-gedung oleh StrongSwan IPSec (IKEv2 AES-256), pemblokiran paket oleh kernel Linux iptables (penghitung pkts/bytes langsung dari kernel), serta telemetri dashboard dari SNMPv2c (snmpd), vtysh, swanctl, dan ICMP ping setiap 2 detik—bukan data tiruan.',
+        'Perusahaan dengan lebih dari satu gedung operasional bergantung pada jaringan yang selalu tersambung agar layanan transaksi di kantor pusat dan kerja tim di cabang tidak terhambat. Di saat yang sama, tim TI juga perlu mencatat perangkat keras karyawan, masa berlaku garansi, hingga tenggat perpanjangan kontrak internet dan lisensi keamanan.',
+        'NusaNetWatch dibangun agar tim operasional memiliki satu tempat kerja terpusat—baik untuk memantau kesehatan koneksi antar-gedung secara langsung maupun mengelola siklus hidup aset TI dan berita acara serah terimanya.',
+        'Catatan konteks proyek: PT NusaPay merupakan perusahaan fiktif (studi kasus simulasi). Layanan aplikasinya disimulasikan ringan di dalam lab, sedangkan seluruh sistem jaringannya berjalan nyata di Docker menggunakan FRRouting, StrongSwan IPSec, Keepalived, Linux iptables, serta telemetri langsung dari perangkat—bukan data tiruan.',
       ],
       problemHighlights: [
         {
-          title: 'Single point of failure di WAN dan gateway',
+          title: 'Risiko koneksi terputus saat jalur utama bermasalah',
           description:
-            'Putusnya ISP utama atau matinya satu router cabang bisa menghentikan operasional tim keuangan dan akses ke kantor pusat.',
+            'Kantor cabang yang hanya mengandalkan satu jalur internet atau satu perangkat penghubung rawan berhenti beroperasi ketika terjadi gangguan.',
+          implication: 'Diperlukan jalur dan perangkat cadangan yang berpindah otomatis.',
+        },
+        {
+          title: 'Batas akses antar-ruangan dan keamanan data',
+          description:
+            'Jaringan WiFi tamu, server uji coba, komputer staf, dan server keuangan utama tidak boleh berada di jalur yang sama.',
           implication:
-            'Dibutuhkan jalur internet cadangan dan router cadangan yang mengambil alih secara otomatis.',
+            'Tanpa pemisahan jelas, akses dari ruang tamu atau ruang uji coba berisiko menyentuh sistem inti perusahaan.',
         },
         {
-          title: 'Risiko lateral movement antar-segmen',
+          title: 'Pencatatan aset, garansi, dan serah terima terpisah',
           description:
-            'Jaringan kantor tanpa sekat membuka celah bagi perangkat WiFi tamu atau server staging/sandbox untuk menjangkau sistem pembayaran dan database inti di Data Center pusat.',
-          implication: 'Akses langsung lintas VLAN menuju database pusat wajib diblokir.',
-        },
-        {
-          title: 'Minimnya visibilitas operasional dan laporan SLA',
-          description:
-            'Tim IT kesulitan memastikan jalur aktif saat failover, lama waktu pemulihan (RTO), serta jumlah percobaan akses ilegal tanpa pemantauan terpusat.',
-          implication: 'Audit insiden dan pelaporan SLA menjadi lambat dan rawan terlewat.',
+            'Daftar perangkat jaringan, laptop staf, kontrak internet, dan lisensi keamanan sering tercecer di berkas berbeda.',
+          implication:
+            'Tim sulit mengetahui perangkat yang sedang diservis, penanggung jawabnya, atau kontrak yang hampir habis masa berlakunya.',
         },
       ],
       approachGroups: [
         {
-          title: 'Arsitektur 3 Gedung Hub-and-Spoke (BGP, OSPF & VRRP HA)',
+          title: 'Jalur Cadangan Otomatis & Terowongan Terenkripsi',
           description:
-            'Menghubungkan Gedung 1 (HQ Jakarta AS 65001) ke Gedung 2 (Cabang 1 AS 65002) dan Gedung 3 (Cabang 2 Surabaya AS 65003). Jalur Dual-ISP diatur eBGP + OSPF bertimer cepat (1s/3s) untuk failover di bawah 5 detik, sementara Cabang 1 memakai rtr-branch-1 (Master) dan rtr-branch-2 (Backup) berbasis VRRP (keepalived).',
+            'Koneksi gedung pusat (Jakarta), Cabang 1, dan Cabang 2 (Surabaya) dirancang dengan dua jalur internet serta perangkat cadangan otomatis sehingga lalu lintas kerja langsung berpindah saat terjadi gangguan tanpa memutus komunikasi terenkripsi.',
         },
         {
-          title: 'Enkripsi IPSec IKEv2 & Segmentasi Firewall 3-Tier',
+          title: 'Pemisahan Zona Kerja & Halaman Pemantauan Interaktif',
           description:
-            'Lalu lintas antar-gedung dibungkus tunnel IPSec IKEv2 (AES-256-SHA256) di atas IP Loopback agar sesi tidak putus saat jalur WAN berganti. Aturan iptables memisahkan 4 VLAN cabang (NetOps, Staff, Sandbox, Guest) dan mengisolasi Tier-3 Ledger DB (10.10.200.10:5432) di HQ hanya untuk App Tier.',
+            'Setiap ruangan dipisahkan sesuai keperluannya agar tamu dan lingkungan uji coba tidak dapat mengakses pusat data keuangan. Kondisi koneksi, kecepatan respons, riwayat gangguan, serta simulasi uji gangguan ditampilkan di halaman Operasional NOC yang nyaman diakses dari komputer maupun ponsel.',
         },
         {
-          title: 'Dashboard NOC Interaktif, Peta 3D & Laporan SLA',
+          title: 'Inventaris Aset, Peringatan Garansi & Cetak BAST',
           description:
-            'Server NusaNetWatch di VLAN 10 (NetOps) menarik data asli via SNMPv2c dan agen telemetri setiap 2 detik, lalu menampilkannya di antarmuka 3 kolom dengan peta 3D 3 gedung, inspektor CLI (BGP, OSPF, IPSec, Routing), tombol uji failover/serangan, serta ekspor CSV dan cetak PDF.',
+            'Halaman khusus Inventaris Aset & Lisensi TI menautkan status hidup perangkat jaringan langsung dari pemantauan, menandai kontrak atau garansi mendekati masa kedaluwarsa, mencatat mutasi penanggung jawab, mengekspor CSV, serta menyediakan format siap cetak Berita Acara Serah Terima (BAST) resmi.',
         },
       ],
       insightHighlights: [
         {
-          eyebrow: 'Arsitektur Alur',
-          title: 'Redundansi berlapis di WAN dan gateway cabang',
+          eyebrow: 'Operasional',
+          title: 'Pemantauan dan tindakan dalam satu alur',
           description:
-            'Pemisahan peran eBGP/OSPF di sisi WAN dan VRRP di sisi LAN menjaga koneksi tetap hidup saat ISP-A putus atau router utama dialihkan.',
+            'Operator tidak perlu menebak apakah jalur cadangan bekerja karena pengujian simulasi gangguan bisa dilakukan dari satu layar.',
           implication:
-            'Penempatan endpoint IPSec pada IP Loopback menjaga terowongan tetap aktif tanpa negosiasi ulang dari nol saat jalur internet berpindah.',
+            'Tim bisa langsung melihat waktu pemulihan dan memastikan akses ilegal benar-benar tertahan.',
         },
         {
-          eyebrow: 'Keamanan',
-          title: 'Zero-Trust antar-VLAN dan isolasi database pusat',
+          eyebrow: 'Inventaris',
+          title: 'Inventaris yang terhubung dengan kondisi nyata',
           description:
-            'Aturan firewall stateful di cabang (FW-02, FW-03, FW-99) dan di HQ (HQ_DB_LATERAL_DROP) menghentikan trafik ilegal langsung di router.',
+            'Data perangkat jaringan di daftar inventaris tidak berdiri sendiri sebagai catatan statis.',
           implication:
-            'Setiap paket terblokir tercatat oleh penghitung kernel iptables sehingga dapat diaudit langsung dari dashboard maupun CLI.',
+            'Status aktif atau tidaknya perangkat di lapangan ikut terbaca langsung dari pemantauan jaringan.',
         },
         {
-          eyebrow: 'Pelaporan',
-          title: 'Telemetri asli terhubung ke riwayat insiden dan ekspor SLA',
+          eyebrow: 'Audit',
+          title: 'Siap diaudit kapan saja',
           description:
-            'Administrator tidak perlu mengumpulkan log secara manual dari tiap router saat terjadi gangguan atau audit jaringan.',
+            'Perubahan pemegang perangkat, status servis, riwayat gangguan, hingga dokumen BAST tersimpan rapi.',
           implication:
-            'Waktu failover (RTO), tren latensi RTT, persentase SLA sesi, dan rincian blokir keamanan langsung dirangkum dalam laporan CSV maupun cetak PDF.',
+            'Seluruh laporan dapat langsung diunduh atau dicetak saat dibutuhkan manajemen.',
         },
       ],
       impact: [
-        'Ketersediaan jaringan antar-gedung terjaga dengan perpindahan jalur Dual-ISP otomatis dalam ~1–2 detik (< 5 detik) dan redundansi gateway VRRP tanpa memutus sesi IPSec yang berjalan.',
-        'Isolasi jaringan terbukti efektif: akses dari VLAN 40 (Guest), VLAN 30 (Sandbox), dan percobaan akses langsung ke Ledger DB di HQ terblokir 100% serta tercatat akurat di audit firewall.',
-        'Pemantauan multi-gedung, inspeksi status router (BGP, OSPF, IPSec), simulasi failover/keamanan dari UI, dan pelaporan SLA terpusat dalam aplikasi Docker ringan (arm64/amd64) lengkap dengan konfigurasi Cisco IOS untuk Packet Tracer.',
+        'Konektivitas antar-gedung tetap terjaga karena perpindahan ke jalur dan perangkat cadangan berlangsung otomatis ketika terjadi gangguan.',
+        'Keamanan akses antar-ruangan lebih terkendali berkat pemisahan jalur staf, tamu, lingkungan uji coba, dan basis data utama perusahaan.',
+        'Pengelolaan aset perangkat keras, kontrak internet, lisensi keamanan, serta penerbitan Berita Acara Serah Terima (BAST) jauh lebih tertib dalam satu aplikasi yang ramah tampilan desktop maupun ponsel.',
       ],
       appPreview: {
         imageSrc: projectImage('nusanetwatch-peta-healthy.webp'),
         imageAlt: 'Dashboard NOC NusaNetWatch Peta 3 Gedung',
         description:
-          'Cuplikan antarmuka NusaNetWatch: peta topologi 3 gedung kondisi normal, simulasi failover ISP dan VRRP, grafik latensi RTT, riwayat kejadian, inspektor CLI router langsung, serta detail setiap router dan tunnel IPSec.',
+          'Cuplikan antarmuka NusaNetWatch: peta topologi 3 gedung kondisi normal, inventaris aset dan lisensi TI dengan cetak BAST, simulasi failover ISP dan VRRP, grafik latensi RTT, riwayat kejadian, inspektor CLI router langsung, serta detail setiap router dan tunnel IPSec.',
         images: [
           {
             src: projectImage('nusanetwatch-peta-healthy.webp'),
@@ -639,6 +639,13 @@ export const projects = [
             label: 'Peta 3 Gedung (Normal)',
             caption:
               'Topologi 3 gedung dalam kondisi normal: jalur ISP-A aktif, terowongan IPSec IKEv2 terhubung, rtr-branch-1 menjadi VRRP Master, dan SLA 100%.',
+          },
+          {
+            src: projectImage('nusanetwatch-inventaris-aset.webp'),
+            alt: 'Halaman Inventaris Aset dan Lisensi TI NusaNetWatch',
+            label: 'Inventaris Aset TI',
+            caption:
+              'Pelacakan perangkat keras dan lisensi lintas 3 gedung, status hidup langsung dari SNMP/HTTP, peringatan garansi dan kontrak hampir habis, mutasi PIC, ekspor CSV, serta cetak BAST.',
           },
           {
             src: projectImage('nusanetwatch-failover-isp.webp'),

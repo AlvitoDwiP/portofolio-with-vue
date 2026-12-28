@@ -43,6 +43,12 @@ export const siteConfig = {
           },
         ],
       },
+      {
+        id: 'it-support',
+        label: 'Resume (IT Support)',
+        url: createAssetUrl('resume-it-support.pdf'),
+        downloadName: 'Alvito Dwinova P. - Resume IT Support.pdf',
+      },
     ],
   },
   portrait: {

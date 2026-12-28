@@ -1,3 +1,4 @@
+import { createAssetUrl } from '@/utils/createAssetUrl'
 import digitalTalentAcademyLogo from '@/assets/images/certifications/digital-talent-academy-logo.webp'
 import dsareaLogo from '@/assets/images/certifications/dsarea-logo.webp'
 import hariseninLogo from '@/assets/images/certifications/harisenin-logo.webp'
@@ -6,6 +7,16 @@ import revouLogo from '@/assets/images/certifications/revou-logo.webp'
 import udemyLogo from '@/assets/images/certifications/udemy-logo.webp'
 
 export const certifications = [
+  {
+    id: 'cisco-ccnav7-switching-routing-wireless-essentials',
+    title: 'CCNAv7: Switching, Routing, and Wireless Essentials',
+    provider: 'Cisco Networking Academy',
+    description:
+      'Dasar switching, VLAN, routing statis dan dinamis, serta konfigurasi jaringan nirkabel (selesai 09 Jul 2023, Cert ID: d25aa62e-718b-489b-93c8-fcba3a4102af).',
+    skills: ['Switching', 'Routing', 'VLAN', 'Wireless', 'Cisco IOS'],
+    badge: 'CN',
+    url: createAssetUrl('certificates/ccnav7-srwe-cisco.pdf'),
+  },
   {
     id: 'harisenin-bootcamp-hbsc-data-analyst-batch-4',
     title: 'Bootcamp HBSC Data Analyst Batch 4',
