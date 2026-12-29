@@ -546,7 +546,7 @@ export const projects = [
       'Pengelolaan infrastruktur TI di perusahaan tidak hanya soal menjaga kabel dan router tetap menyala, tetapi juga memastikan tim operasional dapat langsung melihat dampak gangguan dan melacak tanggung jawab aset dengan cepat.',
     cover: projectImage('nusanetwatch-peta-healthy.webp'),
     links: {
-      demo: 'https://nusanet-watch-lx11x88mt-alvitodwips-projects.vercel.app/',
+      demo: 'https://nusanet-watch.vercel.app/',
       demoLabel: 'Live Demo',
     },
     caseStudy: {
