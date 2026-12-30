@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
           <div
             aria-hidden="true"
             :style="circleBackdropStyle"
-            class="pointer-events-none absolute left-1/2 top-1/2 h-[12.5rem] w-[12.5rem] select-none rounded-full bg-[#C77B54] opacity-75 will-change-transform sm:h-[22rem] sm:w-[22rem] lg:h-[26rem] lg:w-[26rem]"
+            class="pointer-events-none absolute left-1/2 top-1/2 h-[12.5rem] w-[12.5rem] select-none rounded-full bg-accent opacity-45 will-change-transform sm:h-[22rem] sm:w-[22rem] lg:h-[26rem] lg:w-[26rem]"
           />
 
           <!-- Portrait Card Box -->
@@ -307,11 +307,9 @@ onBeforeUnmount(() => {
                 </p>
               </div>
 
-              <!-- Focus Work Info Card Overlay (solid surface for crisp readability) -->
+              <!-- Focus Work Info Card Overlay -->
               <div class="absolute bottom-0 left-0 right-0 hidden p-4 sm:block">
-                <div
-                  class="max-w-[19rem] rounded-sm border border-border bg-surface p-3.5 shadow-sm"
-                >
+                <div class="max-w-[19rem] rounded-[4px] bg-surface/95 p-3.5">
                   <p class="text-xs font-medium text-accent">Fokus kerja</p>
                   <p class="mt-1 text-xs leading-5 text-textSecondary">
                     Analisis data yang akurat dan pengembangan aplikasi web untuk efisiensi

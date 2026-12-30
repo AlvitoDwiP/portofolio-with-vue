@@ -207,7 +207,7 @@ const closePreview = () => {
               <!-- Thumbnail (compact on phone so whole spotlight fits 1 screen) -->
               <button
                 type="button"
-                class="relative aspect-[16/9] max-h-[12rem] w-full overflow-hidden rounded-sm border border-border bg-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:aspect-[16/10] sm:max-h-none lg:col-span-7"
+                class="relative aspect-[16/9] max-h-[12rem] w-full overflow-hidden rounded-[6px] border border-border bg-secondaryBg/50 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:aspect-[16/10] sm:max-h-none lg:col-span-7"
                 :aria-label="`Buka preview proyek ${project.title}`"
                 @click="openPreview(project)"
               >
@@ -219,7 +219,7 @@ const closePreview = () => {
                   decoding="async"
                 />
                 <span
-                  class="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-sm bg-textPrimary/90 px-3 py-1.5 text-xs font-medium text-surface shadow-sm transition-colors duration-200 group-hover:bg-accent"
+                  class="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[4px] bg-textPrimary/85 px-3 py-1.5 text-xs font-medium text-surface transition-colors duration-200 group-hover:bg-accent"
                 >
                   <Eye class="h-3.5 w-3.5" :stroke-width="1.5" />
                   <span>Lihat preview</span>
@@ -259,7 +259,7 @@ const closePreview = () => {
                 <div class="flex flex-wrap items-center gap-2 pt-2">
                   <RouterLink
                     :to="{ name: 'project-detail', params: { slug: project.slug } }"
-                    class="section-button-primary inline-flex items-center gap-1.5 rounded-sm px-3.5 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    class="section-button-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <span>Detail studi kasus</span>
                     <ArrowRight class="h-3.5 w-3.5" :stroke-width="1.5" />
@@ -270,7 +270,7 @@ const closePreview = () => {
                     :href="project.links.github"
                     target="_blank"
                     rel="noreferrer"
-                    class="section-button-secondary inline-flex items-center gap-1.5 rounded-sm bg-surface px-3 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    class="section-button-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <span>GitHub</span>
                     <ArrowUpRight class="h-3.5 w-3.5" :stroke-width="1.5" />
@@ -281,7 +281,7 @@ const closePreview = () => {
                     :href="getExternalAction(project).href"
                     target="_blank"
                     rel="noreferrer"
-                    class="section-button-secondary inline-flex items-center gap-1.5 rounded-sm bg-surface px-3 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    class="section-button-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <span>{{ getExternalAction(project).label }}</span>
                     <ArrowUpRight class="h-3.5 w-3.5" :stroke-width="1.5" />
@@ -396,29 +396,6 @@ const closePreview = () => {
 
 .carousel-track::-webkit-scrollbar {
   display: none;
-}
-
-.cta-link {
-  position: relative;
-  padding-bottom: 2px;
-}
-
-.cta-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 200ms ease;
-}
-
-.cta-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
 }
 
 .view-switch-enter-active {

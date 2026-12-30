@@ -18,7 +18,7 @@ const props = defineProps({
 
 const buttonClass = computed(() => {
   const baseClass =
-    'inline-flex cursor-pointer items-center justify-center rounded-sm border px-4 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-200 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+    'inline-flex cursor-pointer items-center justify-center rounded-[4px] border px-4 py-2.5 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 
   const variants = {
     primary: 'section-button-primary',

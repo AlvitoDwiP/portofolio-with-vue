@@ -48,10 +48,9 @@ const toggleExpanded = () => {
 
       <!-- Attachment Banner -->
       <div
-        class="mb-8 flex flex-col gap-3 rounded-sm border border-border bg-surface p-5 sm:mb-12 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        class="mb-8 flex flex-col gap-3 rounded-[6px] bg-secondaryBg/65 p-5 sm:mb-12 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       >
         <div class="max-w-2xl space-y-1">
-          <p class="text-xs font-medium text-accent">Lampiran tambahan</p>
           <h3 class="font-display text-base font-semibold leading-snug text-textPrimary sm:text-lg">
             {{ certificationAttachment.title }}
           </h3>
@@ -63,7 +62,7 @@ const toggleExpanded = () => {
           :href="certificationAttachment.ctaUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="section-button-secondary inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap rounded-sm bg-canvas px-3.5 py-2 text-xs font-medium sm:self-center"
+          class="section-button-secondary inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap px-4 py-2 text-xs font-medium sm:self-center"
         >
           <span>{{ certificationAttachment.ctaLabel }}</span>
           <ArrowUpRight class="h-3.5 w-3.5" :stroke-width="1.5" />
@@ -147,29 +146,6 @@ const toggleExpanded = () => {
 </template>
 
 <style scoped>
-.cta-link {
-  position: relative;
-  padding-bottom: 2px;
-}
-
-.cta-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background-color: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 200ms ease;
-}
-
-.cta-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
 .cert-list-enter-active {
   transition:
     opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),

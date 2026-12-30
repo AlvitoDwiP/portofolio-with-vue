@@ -238,20 +238,21 @@ const handleSubmit = () => {
 
 .contact-input {
   width: 100%;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: 4px;
-  background-color: var(--color-bg-primary);
+  background-color: var(--color-surface-base);
   color: var(--color-text-primary);
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   transition:
-    border-color 200ms ease,
-    box-shadow 200ms ease;
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .contact-input:focus-visible {
   outline: none;
-  border-color: var(--color-accent);
+  border-color: var(--color-text-primary);
   box-shadow: 0 0 0 2px rgb(var(--color-accent-rgb) / 0.16);
 }
 </style>

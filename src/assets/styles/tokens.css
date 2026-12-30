@@ -1,57 +1,39 @@
 :root {
-  /* BASE COLORS */
-  --color-bg-primary: #f7f3ee;
-  --color-bg-secondary: #ece6df; /* Slightly darker warm gray for subtle depth */
-  --color-surface-base: #ffffff;
-  --color-surface-strong: #ffffff;
-  --color-border: #e8e2db;
+  /* BASE COLORS (Warm Linen & Espresso Editorial) */
+  --color-bg-primary: #f4efe7;
+  --color-bg-secondary: #eae2d6;
+  --color-surface-base: #fcf9f4;
+  --color-surface-strong: #fcf9f4;
+  --color-border: #d8cec1;
+  --color-border-strong: #c8bbb0;
 
-  /* TEXT (WCAG AA contrast >= 4.5:1 against #F7F3EE) */
-  --color-text-primary: #111111;
-  --color-text-secondary: #524c46;
-  --color-text-muted: #6b635b;
+  /* TEXT (WCAG AA >= 4.5:1 against #F4EFE7 & #FCF9F4) */
+  --color-text-primary: #1e1b18;
+  --color-text-secondary: #524940;
+  --color-text-muted: #6e6358;
 
-  /* ACCENT & BRAND (darkened terracotta for accessible text contrast) */
-  --color-accent: #9e522e;
-  --color-accent-hover: #7e3f22;
-  --color-accent-soft: #c77b54;
-  --color-success: #2e6f4e;
-  --color-warning: #9a6b16;
-  --color-error: #a63636;
+  /* ACCENT & SEMANTIC (Terracotta reserved for crisp focal accents) */
+  --color-accent: #9a4d2a;
+  --color-accent-hover: #7c3c20;
+  --color-accent-soft: #b86f49;
+  --color-success: #2e6346;
+  --color-warning: #8f6214;
+  --color-error: #9c3434;
 
   /* FONTS */
   --font-family-serif: 'Playfair Display', Georgia, serif;
   --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-  /* GLASS */
-  --glass-bg: rgba(255, 255, 255, 0.4);
-  --glass-bg-hover: rgba(255, 255, 255, 0.6);
-  --glass-border: rgba(232, 226, 219, 0.6);
-  --glass-hover-border: #c77b54;
-
-  /* BLUR */
-  --blur-base: 8px;
-  --blur-strong: 12px;
-
-  /* GLOW (Soft minimal glow tokens using warm editorial colors) */
-  --glow-warm: rgba(199, 123, 84, 0.04);
-  --glow-indigo: rgba(199, 123, 84, 0.04);
-  --glow-purple: rgba(199, 123, 84, 0.05);
-  --glow-blue: rgba(247, 243, 238, 0.8);
-  --glow-cyan: rgba(232, 226, 219, 0.15);
-  --glow-emerald: rgba(46, 139, 87, 0.04);
-  --glow-amber: rgba(232, 226, 219, 0.3);
-
-  /* SHADOW */
-  --shadow-soft: 0 4px 20px rgba(17, 17, 17, 0.03);
-  --shadow-glass: 0 4px 16px rgba(17, 17, 17, 0.02);
+  /* SHADOW (ultra-diffuse warm elevation only when needed) */
+  --shadow-soft: 0 6px 24px rgba(30, 27, 24, 0.05);
+  --shadow-glass: 0 2px 10px rgba(30, 27, 24, 0.03);
 
   /* RADIUS */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-card: 8px;
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-card: 6px;
 
   /* SPACING SYSTEM */
   --space-2xs: 4px;
@@ -72,19 +54,19 @@
   --space-section: 5rem;
 
   /* TRANSITIONS */
-  --transition-fast: 200ms ease;
-  --transition-normal: 250ms ease;
+  --transition-fast: 180ms ease;
+  --transition-normal: 240ms ease;
 
-  /* COMPATIBILITY (RGB format for Tailwind opacity modifiers and CSS helper values) */
-  --color-bg-primary-rgb: 247 243 238;
-  --color-bg-secondary-rgb: 236 230 223;
-  --color-surface-rgb: 255 255 255;
-  --color-text-primary-rgb: 17 17 17;
-  --color-text-secondary-rgb: 82 76 70;
-  --color-text-muted-rgb: 107 99 91;
-  --color-line-rgb: 232 226 219;
-  --color-accent-rgb: 158 82 46;
-  --color-primary-rgb: 158 82 46;
-  --color-primary-hover-rgb: 126 63 34;
-  --color-primary-tint-rgb: 242 232 225;
+  /* RGB TOKENS (for Tailwind opacity modifiers) */
+  --color-bg-primary-rgb: 244 239 231;
+  --color-bg-secondary-rgb: 234 226 214;
+  --color-surface-rgb: 252 249 244;
+  --color-text-primary-rgb: 30 27 24;
+  --color-text-secondary-rgb: 82 73 64;
+  --color-text-muted-rgb: 110 99 88;
+  --color-line-rgb: 216 206 193;
+  --color-accent-rgb: 154 77 42;
+  --color-primary-rgb: 30 27 24;
+  --color-primary-hover-rgb: 124 60 32;
+  --color-primary-tint-rgb: 234 226 214;
 }

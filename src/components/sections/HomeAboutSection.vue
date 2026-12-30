@@ -195,16 +195,15 @@ const expertiseGroups = [
           </button>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-10">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-14">
           <article
             v-for="group in expertiseGroups"
             :key="group.index"
-            class="flex flex-col rounded-sm border border-border bg-surface p-5 sm:p-7"
+            class="flex flex-col border-t border-border pt-6"
             :class="activeExpertiseTab === group.index ? 'flex' : 'hidden md:flex'"
           >
-            <div class="flex items-baseline gap-2.5 border-b border-border pb-3.5">
-              <span class="text-xs font-medium text-accent tabular-nums">{{ group.index }}</span>
-              <h4 class="font-display text-xl font-semibold text-textPrimary">
+            <div class="border-b border-border pb-3.5">
+              <h4 class="font-display text-2xl font-semibold text-textPrimary">
                 {{ group.title }}
               </h4>
             </div>

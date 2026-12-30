@@ -36,10 +36,10 @@ const emit = defineEmits(['view-ui'])
 </script>
 
 <template>
-  <section class="rounded-sm border border-border bg-surface p-5 sm:p-8 lg:p-10">
+  <section class="border-b border-border pb-8 pt-2 sm:pb-10 lg:pb-12">
     <RouterLink
       :to="backTo"
-      class="section-button-secondary inline-flex items-center gap-1.5 rounded-sm bg-canvas px-3 py-1.5 text-xs font-medium"
+      class="section-button-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium"
     >
       <ArrowLeft class="h-3.5 w-3.5" :stroke-width="1.5" />
       <span>Kembali ke proyek</span>

@@ -7,7 +7,7 @@ import unejLogo from '@/assets/images/unej-logo.webp'
     v-motion
     :initial="{ opacity: 0, y: 12 }"
     :visible-once="{ opacity: 1, y: 0, transition: { duration: 420 } }"
-    class="group flex w-full items-center gap-3.5 rounded-sm border border-border bg-surface p-4 text-left transition-colors duration-200 hover:border-accent sm:gap-5 sm:p-6"
+    class="group flex w-full items-center gap-4 rounded-[6px] bg-secondaryBg/65 p-5 text-left transition-colors duration-200 hover:bg-secondaryBg sm:gap-6 sm:p-6"
   >
     <div class="min-w-0 flex-1 space-y-1">
       <p class="text-xs font-medium text-textMuted tabular-nums">2021 — 2026</p>
