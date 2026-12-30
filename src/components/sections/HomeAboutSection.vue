@@ -59,7 +59,7 @@ const expertiseGroups = [
   },
   {
     index: '02',
-    title: 'Fullstack developer',
+    title: 'Software engineer',
     summary:
       'Pengembangan aplikasi web operasional multi-peran, portal data, REST API, serta sistem pemantauan dan pelaporan otomatis dalam berbagai format.',
     capabilities: [
@@ -146,7 +146,7 @@ const expertiseGroups = [
           <div class="space-y-5 lg:col-span-7 lg:pt-8">
             <p class="max-w-[65ch] text-sm leading-7 text-textSecondary sm:text-base">
               Saya lulusan Teknologi Informasi Universitas Jember (IPK 3.76/4.00) dengan fokus pada
-              data analytics dan fullstack web development. Sebelum menulis query atau kode, saya
+              data analytics dan software engineering. Sebelum menulis query atau kode, saya
               terbiasa memetakan alur bisnis dan masalah yang ingin dijawab, lalu menyajikannya
               lewat laporan, dashboard, atau aplikasi web agar mudah dipakai tim.
             </p>

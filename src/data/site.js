@@ -3,7 +3,7 @@ import { createAssetUrl } from '@/utils/createAssetUrl'
 export const siteConfig = {
   name: 'Alvito Dwinova Permana',
   brandName: 'Alvito',
-  role: 'Data Analyst & Fullstack Developer',
+  role: 'Data Analyst & Software Engineer',
   location: 'Indonesia',
   email: 'vdwinova@gmail.com',
   githubUrl: 'https://github.com/AlvitoDwiP',
@@ -13,19 +13,19 @@ export const siteConfig = {
     options: [
       {
         id: 'fullstack',
-        label: 'Resume (Fullstack Dev)',
+        label: 'Resume (Software Engineer)',
         languages: [
           {
             id: 'fullstack-en',
             label: 'EN',
-            title: 'Download Resume Software Engineer / Fullstack Dev (English)',
+            title: 'Download Resume Software Engineer (English)',
             url: createAssetUrl('resume-fullstack-dev-en.pdf'),
             downloadName: 'Alvito Dwinova P. - Resume Software Engineer (EN).pdf',
           },
           {
             id: 'fullstack-id',
             label: 'ID',
-            title: 'Download Resume Software Engineer / Fullstack Dev (Indonesia)',
+            title: 'Download Resume Software Engineer (Indonesia)',
             url: createAssetUrl('resume-fullstack-dev-id.pdf'),
             downloadName: 'Alvito Dwinova P. - Resume Software Engineer (ID).pdf',
           },
@@ -82,7 +82,7 @@ export const siteConfig = {
   summary:
     'Mengubah data operasional menjadi laporan dan dashboard terukur, serta mengembangkan aplikasi web untuk mendukung pengambilan keputusan.',
   description:
-    'Portofolio Alvito Dwinova Permana yang berisi proyek data analytics, pengembangan web fullstack, dan pengalaman kerja.',
+    'Portofolio Alvito Dwinova Permana yang berisi proyek data analytics, software engineering, dan pengalaman kerja.',
   availability: 'Terbuka untuk posisi full-time, freelance, dan kolaborasi proyek',
   stack: ['Python', 'SQL', 'Tableau', 'Laravel', 'Vue'],
 }

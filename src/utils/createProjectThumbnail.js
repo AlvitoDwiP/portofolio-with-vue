@@ -1,5 +1,5 @@
 const DATA_CATEGORIES = ['data analytics', 'data']
-const WEB_CATEGORIES = ['fullstack', 'web']
+const WEB_CATEGORIES = ['software engineering', 'fullstack', 'web']
 const MOBILE_CATEGORIES = ['mobile app', 'mobile']
 
 const THUMBNAIL_THEMES = {

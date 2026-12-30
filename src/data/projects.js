@@ -7,7 +7,7 @@ export const projects = [
     id: 11,
     slug: 'simada-sistem-informasi-manajemen-pengadaan-mkri',
     title: 'SIMADA - Sistem Informasi Manajemen Pengadaan (MagangHub MKRI)',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     displayCategory: 'MagangHub · Mahkamah Konstitusi RI',
     shortDescription:
       'Proyek MagangHub di Mahkamah Konstitusi RI untuk mencatat, memantau, dan mengendalikan siklus pengadaan barang dan jasa dari pengajuan berbasis Master RUP hingga ekspor laporan Excel.',
@@ -180,7 +180,7 @@ export const projects = [
     id: 12,
     slug: 'portal-satu-data-mkri',
     title: 'Portal Satu Data MKRI (MagangHub MKRI)',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     displayCategory: 'MagangHub · Mahkamah Konstitusi RI',
     shortDescription:
       'Proyek MagangHub di Mahkamah Konstitusi RI berupa portal satu pintu untuk katalog data terbuka dan terbatas, dashboard Tableau, jadwal rilis publikasi, serta catatan statistik.',
@@ -331,7 +331,7 @@ export const projects = [
     id: 13,
     slug: 'platform-tanda-tangan-elektronik-dan-dswatch-mkri',
     title: 'Digital Signature MKRI & DSWatch (MagangHub MKRI)',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     displayCategory: 'MagangHub · Mahkamah Konstitusi RI',
     shortDescription:
       'Proyek MagangHub di Mahkamah Konstitusi RI untuk pengelolaan tanda tangan elektronik, penandatanganan dokumen PDF, catatan aktivitas, serta pemantauan kestabilan layanan DS BSrE dan DS MKRI (DSWatch).',
@@ -725,7 +725,7 @@ export const projects = [
     id: 15,
     slug: 'cungking-shoescleaning-kasir-booking-keuangan',
     title: 'Cungking.Shoescleaning - Sistem Kasir, Booking & Keuangan',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     displayCategory: 'Proyek Nyata · Operasional UMKM',
     shortDescription:
       'Aplikasi web nyata untuk studio cuci sepatu Cungking.Shoescleaning yang mengelola booking mandiri pelanggan, operasional kasir 4 tahap, pelacakan status cucian real-time, HPP per treatment, hingga tutup buku periode dan bagi hasil owner.',
@@ -1243,7 +1243,7 @@ export const projects = [
     id: 3,
     slug: 'sipanda-kph-sistem-informasi-kepegawaian-dan-monitoring-penugasan',
     title: 'SIPANDA-KPH (Sistem Informasi Kepegawaian dan Monitoring Penugasan)',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     shortDescription:
       'Sistem web internal untuk mengelola data pegawai, penugasan, dan aktivitas kerja dalam satu alur administrasi yang rapi.',
     overview:
@@ -1480,7 +1480,7 @@ export const projects = [
     id: 5,
     slug: 'sistem-operasional-hair-studio-transaksi-payroll-dan-laporan',
     title: 'Sistem Operasional Hair Studio',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     shortDescription:
       'Sistem web internal untuk mencatat transaksi, komisi, payroll, stok, dan laporan operasional hair studio.',
     overview:
@@ -1678,7 +1678,7 @@ export const projects = [
     id: 7,
     slug: 'findfe-aplikasi-mobile-pencarian-mitra-dan-informasi-produk-kopi',
     title: 'FindFe - Aplikasi Mobile Pencarian Mitra dan Informasi Produk Kopi',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     displayCategory: 'MOBILE APPS',
     cardVariant: 'mobile',
     cardBadgeLabel: 'APP',
@@ -1721,8 +1721,8 @@ export const projects = [
     id: 8,
     slug: 'rentalps-management-system',
     title: 'RentalPS Management System',
-    category: 'Fullstack',
-    displayCategory: 'Fullstack Developer',
+    category: 'Software Engineering',
+    displayCategory: 'Software Engineering',
     type: 'Web App',
     shortDescription:
       'Sistem manajemen rental PlayStation berbasis web dengan kontrol console real-time, billing otomatis, dan dashboard analytics untuk operasional bisnis.',
@@ -1930,7 +1930,7 @@ export const projects = [
     id: 9,
     slug: 'spendwise-web-app',
     title: 'SpendWise Web App',
-    category: 'Fullstack',
+    category: 'Software Engineering',
     displayCategory: 'WEB APPS',
     cardVariant: 'web',
     type: 'Web App',
