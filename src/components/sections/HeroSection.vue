@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
                 <div
                   v-if="isResumeMenuOpen"
                   :id="resumeMenuId"
-                  class="resume-menu absolute bottom-[calc(100%+0.5rem)] right-0 z-30 w-[16.5rem] overflow-hidden rounded-sm border border-border bg-surface p-1.5 shadow-sm sm:left-0 sm:right-auto sm:w-[17rem]"
+                  class="resume-menu absolute bottom-[calc(100%+0.5rem)] right-0 z-30 w-[18.5rem] overflow-hidden rounded-sm border border-border bg-surface p-1.5 shadow-sm sm:left-0 sm:right-auto sm:w-[19.5rem]"
                   role="menu"
                   :aria-label="siteConfig.resumeDownloads.buttonLabel"
                 >
